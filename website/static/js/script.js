@@ -3,17 +3,24 @@ const canvas = document.getElementById('doodle-canvas');
 const line = canvas.getContext('2d');
 
 // initial drawing setup, subject to change
-line.lineWidth = 4;              // matches the "thin" size button
+line.lineWidth = 6;             
 line.lineCap = 'round';
 line.lineJoin = 'round';
-line.strokeStyle = '#2a2a2e';    // matches the black color button
+line.strokeStyle = '#2a2a2e';   
 
 let isDrawing = false;
+
+// Remember every stroke
+let drawingLines = []
+let drawingColors = []
+let drawingWidths = []
+let currentLine = []
 
 canvas.addEventListener("mousedown", (e) => {
     isDrawing = true;
     line.beginPath();
     line.moveTo(e.offsetX, e.offsetY);
+    currentLine = [[e.offsetX, e.offsetY]];
 });
 
 canvas.addEventListener("mousemove", (e) => {
@@ -22,10 +29,21 @@ canvas.addEventListener("mousemove", (e) => {
 
     line.lineTo(e.offsetX, e.offsetY);
     line.stroke();
+
+    // Add point to current stroke
+    currentLine.push([e.offsetX, e.offsetY]);
 });
 
 canvas.addEventListener("mouseup", (e) => {
     isDrawing = false;
+
+    // Save finished stroke
+    if (currentLine.length > 0) {
+        drawingLines.push(currentLine);
+        drawingColors.push(isErasing ? "eraser" : penColor);
+        drawingWidths.push(isErasing ? "eraser" : penSize)
+    }
+    currentLine = [];
 });
 
 // tool buttons
@@ -33,7 +51,7 @@ const clearBtn = document.getElementById('clear-btn');
 const eraserBtn = document.getElementById('eraser-btn');
 let isErasing = false;
 let penColor = '#2a2a2e';
-let penSize = 4;
+let penSize = 6;
 
 // Go back to drawing with the current pen color and size (eraser off)
 function usePen() {
@@ -48,6 +66,9 @@ function usePen() {
 // Clear
 clearBtn.addEventListener("click", () => {
     line.clearRect(0, 0, canvas.width, canvas.height);
+    drawingLines = [];
+    drawingColors = [];
+    drawingWidths = [];
 });
 
 // Eraser
@@ -58,7 +79,7 @@ eraserBtn.addEventListener("click", () => {
     }
     isErasing = true;
     line.globalCompositeOperation = 'destination-out';
-    line.lineWidth = 20;
+    line.lineWidth = 30;
     eraserBtn.classList.add('active');   // pressed-in look
     canvas.classList.add('erasing');     // flipped-pencil cursor
 });
@@ -83,10 +104,32 @@ document.querySelectorAll('.size-btn').forEach((btn) => {
     });
 });
 
-// send doodle 
+// -----DOODLE SHARING-----
+// sends to the pi + shrinks to size of piTFT
+
+const PITFT_SCALE = 3;
+
+// converting Hex Colors to RGB
+function HextoRGB(hex) {
+    const x = parseInt(hex.slice(1), 16);
+    return [(x >> 16) & 255, (x >> 8) && 255, x & 255];
+}
+
+function packageDrawing(){
+    return{
+        type: "drawing",
+        value: {
+            lines:
+            colors: 
+            widths:
+        }
+    }
+}
 
 
-// MOOD SHARING
+
+
+// -----MOOD SHARING-----
 // sends to the pi
 async function sendMood(mood) {
     const response = await fetch("/led/on", {
@@ -150,3 +193,45 @@ hugBtn.addEventListener("pointercancel", endHug);
 
 // stop the phone's long-press menu from popping up on the heart
 hugBtn.addEventListener("contextmenu", (e) => e.preventDefault());
+
+// Receiving messages from PI
+const mood_sent = {
+    hello: "Hello",
+    love: "I love you",
+    miss: "I miss you",
+    proud: "I'm proud of you"
+};
+const notificationfinder = document.getElementById('notification');
+const notificationText = document.getElementById('notification-text');    // where the message words go
+const notificationClose = document.getElementById('notification-close');  // the x button
+let lastId = 0;
+function showNotification(msg){
+    if (msg.from !== "pi") return;   //dismiss
+    if (msg.type === "mood") {
+        notificationText.textContent = "Message Received: " + (mood_sent[msg.value] || msg.value);
+        notificationfinder.dataset.mood = msg.value;   // lets CSS color the dot to match the mood
+        notificationfinder.hidden = false;
+    }
+}
+
+// the x in the corner closes the banner
+notificationClose.addEventListener("click", () => {
+    notificationfinder.hidden = true;
+});
+
+async function checkMessages(){
+    try {
+        const response = await fetch(`/messages?after=${lastId}`);
+        const newMessages = await response.json();
+        for (const msg of newMessages) {
+            console.log("Got message: ", msg);
+            showNotification(msg);
+            lastId = msg.id;
+        }
+    } catch (err) {
+        console.log("Couldn't check messages:", err);
+    }
+}
+
+checkMessages();                    
+setInterval(checkMessages, 1000); //check every 1 second

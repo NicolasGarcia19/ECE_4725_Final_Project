@@ -69,8 +69,8 @@
 
       <!-- pen sizes (the dot inside shows the size) -->
       <div class="sizes">
-        <button class="size-btn active" data-size="4" title="Thin"><span style="width: 4px; height: 4px;"></span></button>
-        <button class="size-btn" data-size="10" title="Thick"><span style="width: 10px; height: 10px;"></span></button>
+        <button class="size-btn active" data-size="6" title="Thin"><span style="width: 6px; height: 6px;"></span></button>
+        <button class="size-btn" data-size="12" title="Thick"><span style="width: 12px; height: 12px;"></span></button>
       </div>
     </div>
     
@@ -80,7 +80,12 @@
       <button class="tool-btn mood-btn" data-mood="miss">I miss you</button>
       <button class="tool-btn mood-btn" data-mood="proud">I'm proud of you</button>
     </div>
-    <canvas id="doodle-canvas" width="700" height="500"></canvas>
+    <!-- mood notification: shows at the top of the whiteboard -->
+    <div id="notification" hidden>
+      <span id="notification-text"></span>
+      <button id="notification-close" aria-label="Dismiss">&times;</button>
+    </div>
+    <canvas id="doodle-canvas" width="720" height="480"></canvas>
     <button id="send-btn">Send ✈</button>
   </div>
 
