@@ -80,12 +80,22 @@
       <button class="tool-btn mood-btn" data-mood="miss">I miss you</button>
       <button class="tool-btn mood-btn" data-mood="proud">I'm proud of you</button>
     </div>
+    <!-- hug notification: covers the mood banner until the hug is over -->
+    <div id="hug-notification" class="banner" hidden>Hug in progress &hearts;&#xFE0E;</div>
     <!-- mood notification: shows at the top of the whiteboard -->
-    <div id="notification" hidden>
+    <div id="notification" class="banner" hidden>
       <span id="notification-text"></span>
       <button id="notification-close" aria-label="Dismiss">&times;</button>
     </div>
+    <!-- doodle notification: shows over the whiteboard -->
+    <div id="drawing-popup" hidden>
+      <button id="drawing-popup-close" aria-label="Close">&times;</button>
+      <p class="popup-title">Drawing Received</p>
+      <canvas id="received-canvas" width="720" height="480"></canvas>
+    </div>
+
     <canvas id="doodle-canvas" width="720" height="480"></canvas>
+    <button id="archive-btn">Drawing Archive</button>
     <button id="send-btn">Send ✈</button>
   </div>
 
@@ -98,6 +108,11 @@
       </svg>
     </button>
     <p class="hug-label">hold to hug</p>
+  </div>
+  <!-- read receipt: shows in the corner of the screen -->
+  <div id="receipt" hidden>
+    <span id="receipt-text"></span>
+    <button id="receipt-close" aria-label="Dismiss">&times;</button>
   </div>
   <script src="/static/js/script.js"></script>
 </body>

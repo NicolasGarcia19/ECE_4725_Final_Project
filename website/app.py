@@ -83,11 +83,34 @@ def get_messages():
         new = [m for m in recieved_messages if m["id"] > after] #only keeping messages whose id is greater than the after number
     return jsonify(new)
 
-# @app.route("/motor/on", methods=["POST"])
-# def buzz_motor():
-#     motor.blink(on_time = hug_seconds)
-#     return jsonify({"status": "buzzing"})
+@app.route("/drawing",methods = ["POST"])
+def send_drawing():
+    payload = request.get_json()
+    if not payload or payload.get("type") != "drawing":
+        return jsonify ({"error": "bad drawing"}), 400
+    if send_to_pitft(json.dumps(payload)):
+        return jsonify({"status": "sent"})
+    return jsonify({"error": "pi not reachable"}), 502
+
+@app.route("/hug", methods=["POST"])
+def send_hug():
+    payload = request.get_json()
+    if not payload or payload.get("type") != "hug":
+        return jsonify({"error": "bad hug"}), 400
+    if send_to_pitft(json.dumps(payload)):
+        return jsonify({"status": "sent"})
+    return jsonify({"error": "pi not reachable"}), 502
     
+# the website cleared a notification, so tell the piTFT it was received
+@app.route("/seen", methods=["POST"])
+def send_seen():
+    value = (request.get_json() or {}).get("value")
+    if value not in ("hello", "love", "miss", "proud", "drawing", "hug"):
+        return jsonify({"error": "bad seen"}), 400
+    if send_to_pitft(json.dumps({"type": "seen", "value": value})):
+        return jsonify({"status": "sent"})
+    return jsonify({"error": "pi not reachable"}), 502
+
 def send_to_pitft(message):
     HOST = '127.0.0.1'
     PORT = 5001
@@ -96,10 +119,12 @@ def send_to_pitft(message):
         with socket.create_connection((HOST, PORT), timeout=2) as client:
             client.sendall((message + '\n').encode('utf-8'))
 
-        print("Sent to PiTFT:", message)
+        print("Sent to PiTFT:", message[:80])
+        return True
 
     except OSError as e:
         print("TCP communication error:", e)
+        return False
 
 if __name__ == "__main__":
     # use_reloader=False: stops Flask from starting the file twice,

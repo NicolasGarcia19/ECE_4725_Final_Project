@@ -24,13 +24,30 @@ WEB_PORT = 5003
 
 #Colors
 WHITE = (255,255,255)
-BLACK = (0,0,0)
+BLACK = (42,42,46)         #website's soft black
 RED = (255,0,0)
 GREEN = (0,255,0)
 BLUE = (0,0,255)
 YELLOW = (255,255,0)
 PURPLE = (128,0,128)
-ERASER = (232,187,180)
+ERASER = (227,163,177)
+#Pen colors, same as the website's
+PEN_RED = (201,96,90)
+PEN_BLUE = (74,120,181)
+PEN_GREEN = (90,154,106)
+PEN_PURPLE = (138,107,176)
+#Mood colors, same as the website's mood buttons
+MOOD_HELLO = (247,224,138)
+MOOD_LOVE = (232,160,160)
+MOOD_MISS = (169,198,232)
+MOOD_PROUD = (168,213,176)
+#Page background and whiteboard frame, same as the website's
+PAGE = (245,244,242)
+GRID = (228,227,225)
+WOOD = (196,154,108)
+WOOD_DARK = (183,142,98)
+WOOD_LIGHT = (202,162,117)
+CANVAS = pygame.Rect(40,40,240,160)
 
 #touchscreen setup
 os.putenv('SDL_MOUSEDRV','dummy')
@@ -85,34 +102,61 @@ def send_to_website(payload):
             print("TCP error sending to website:", e)
     threading.Thread(target=worker, daemon=True).start()
 
+#Read receipts: tells the website what was just cleared here
+MOOD_KEYS = {"Hello": "hello", "I love you": "love", "I miss you": "miss", "I'm proud of you": "proud"}
+SEEN_TEXT = {key: text for text, key in MOOD_KEYS.items()}
+SEEN_TEXT["drawing"] = "Drawing"
+SEEN_TEXT["hug"] = "Hug"
+
+def send_seen(key):
+    send_to_website({"type": "seen", "value": key})
+
 #Helper functions
+#Graph paper and wooden frame, only drawn once since they never change
+def make_page():
+    page = pygame.Surface((320,240))
+    page.fill(PAGE)
+    for x in range(0, 320, 28):
+        pygame.draw.line(page, GRID, (x,0), (x,239))
+    for y in range(0, 240, 28):
+        pygame.draw.line(page, GRID, (0,y), (319,y))
+    frame = CANVAS.inflate(14,14)
+    pygame.draw.rect(page, WOOD, frame)
+    for y in range(frame.top, frame.bottom, 12):    #wood grain
+        pygame.draw.line(page, WOOD_DARK, (frame.left,y), (frame.right-1,y), 2)
+        if y + 7 < frame.bottom:
+            pygame.draw.line(page, WOOD_LIGHT, (frame.left,y+7), (frame.right-1,y+7))
+    pygame.draw.rect(page, BLACK, frame, 2)
+    pygame.draw.rect(page, BLACK, CANVAS.inflate(4,4))
+    pygame.draw.rect(page, WHITE, CANVAS)
+    return page.convert()
+
 def basic_background():
-    lcd.fill(WHITE)
+    lcd.blit(page, (0,0))
     #Mood buttons
-    pygame.draw.rect(lcd, YELLOW, (0,0,8,25))
-    pygame.draw.rect(lcd, RED, (0,65,8,25))
-    pygame.draw.rect(lcd, BLUE, (0,128,8,25))
-    pygame.draw.rect(lcd, GREEN, (0,190,8,25))
+    for color, y in ((MOOD_HELLO,0), (MOOD_LOVE,65), (MOOD_MISS,128), (MOOD_PROUD,190)):
+        pygame.draw.rect(lcd, color, (0,y,8,25))
+        pygame.draw.rect(lcd, BLACK, (0,y,8,25), 1)
     #Boxes
-    pygame.draw.rect(lcd, BLACK, (40,40,240,160), 2)
-    pygame.draw.rect(lcd, BLACK, (290,210,30,30), 2)
-    pygame.draw.rect(lcd, BLACK, (130, 210, 60, 20), 2)
-    pygame.draw.rect(lcd, BLACK, (130, 10, 60, 20), 2)
+    for box in ((290,210,30,30), (130,210,60,20), (130,10,60,20)):
+        pygame.draw.rect(lcd, WHITE, box)
+        pygame.draw.rect(lcd, BLACK, box, 2)
     #Color select
-    pygame.draw.circle(lcd, BLACK, (300, 25), 11, 0)
-    pygame.draw.circle(lcd, RED, (300, 55), 11, 0)
-    pygame.draw.circle(lcd, BLUE, (300, 85), 11, 0)
-    pygame.draw.circle(lcd, GREEN, (300, 115), 11, 0)
-    pygame.draw.circle(lcd, PURPLE, (300, 145), 11, 0)
-    pygame.draw.circle(lcd, ERASER, (300, 185), 15, 0)
+    for color, y in ((BLACK,25), (PEN_RED,55), (PEN_BLUE,85), (PEN_GREEN,115), (PEN_PURPLE,145)):
+        pygame.draw.circle(lcd, color, (304, y), 11, 0)
+        pygame.draw.circle(lcd, BLACK, (304, y), 11, 2)
+    pygame.draw.circle(lcd, ERASER, (304, 185), 15, 0)
+    pygame.draw.circle(lcd, BLACK, (304, 185), 15, 1)
     #Width select
+    pygame.draw.circle(lcd, WHITE, (240, 15), 11, 0)
     pygame.draw.circle(lcd, BLACK, (240, 15), 11, 2)
     pygame.draw.circle(lcd, BLACK, (240, 15), 2, 0)
+    pygame.draw.circle(lcd, WHITE, (270, 15), 11, 0)
     pygame.draw.circle(lcd, BLACK, (270, 15), 11, 2)
     pygame.draw.circle(lcd, BLACK, (270, 15), 5, 0)
     #Text
     text_surface = eraser_text.render('Eraser', True, BLACK)
-    text_rect = text_surface.get_rect(center = (300, 185))
+    text_rect = text_surface.get_rect(center = (304, 185))
     lcd.blit(text_surface, text_rect)
     text_surface = font_text.render('Quit', True, BLACK)
     text_rect = text_surface.get_rect(center = (305, 225))
@@ -126,15 +170,15 @@ def basic_background():
 
 def selected_color_highlight(color, width):
     if color == BLACK: y_val = 25
-    elif color == RED: y_val = 55
-    elif color == BLUE: y_val = 85
-    elif color == GREEN: y_val = 115
-    elif color == PURPLE: y_val = 145
+    elif color == PEN_RED: y_val = 55
+    elif color == PEN_BLUE: y_val = 85
+    elif color == PEN_GREEN: y_val = 115
+    elif color == PEN_PURPLE: y_val = 145
     elif color == WHITE:
         y_val = 185
-        pygame.draw.circle(lcd, BLACK, (300, y_val), 15, 3)
+        pygame.draw.circle(lcd, BLACK, (304, y_val), 16, 3)
         return
-    pygame.draw.circle(lcd, BLACK, (300, y_val), 11, 3)
+    pygame.draw.circle(lcd, BLACK, (304, y_val), 14, 4)
     if width == 2:
         pygame.draw.circle(lcd, BLACK, (240, 15), 13, 2)
     elif width == 4:
@@ -147,9 +191,26 @@ def notification(message):
     pygame.draw.line(lcd, BLACK, (305, 15), (290, 30), 2)
     pygame.draw.rect(lcd, BLACK, (10,10,300,50), 3)
     notif_message = f"Message Received: {message}"
-    text_surface = font_text.render(notif_message, True, BLACK)
+    text_surface = banner_text.render(notif_message, True, BLACK)
     text_rect = text_surface.get_rect(center = (160, 35))
     lcd.blit(text_surface, text_rect)
+
+#read receipt in the bottom left corner, tap it to close
+def receipt_box(message):
+    pygame.draw.rect(lcd, WHITE, (10,209,115,31), 0)
+    pygame.draw.rect(lcd, BLACK, (10,209,115,31), 2)
+    for text, y in (("Recipient received", 217), (f'"{message}"', 230)):
+        text_surface = font_text.render(text, True, BLACK)
+        lcd.blit(text_surface, text_surface.get_rect(center = (67, y)))
+
+def hug_banner():
+    pygame.draw.rect(lcd, WHITE, (10,10,300,50),0)
+    pygame.draw.rect(lcd, BLACK, (10,10,300,50),3)
+    text_surface = banner_text.render("Hug in progress", True, BLACK)
+    text_rect = text_surface.get_rect(center = (152, 35))
+    lcd.blit(text_surface, text_rect)
+    heart = heart_text.render("\u2665", True, BLACK)
+    lcd.blit(heart, heart.get_rect(midleft = (text_rect.right + 5, 35)))
 
 def drawing_popup(d):
     pygame.draw.rect(lcd, WHITE, (10,10,300,220), 0)
@@ -158,7 +219,7 @@ def drawing_popup(d):
     pygame.draw.line(lcd, BLACK, (305, 15), (290, 30), 2)
     pygame.draw.rect(lcd, BLACK, (10,10,300,220), 3)
 
-    text_surface = font_text.render('Drawing Received', True, BLACK)
+    text_surface = banner_text.render('Drawing Received', True, BLACK)
     lcd.blit(text_surface, text_surface.get_rect(center = (150,30)))
 
     CX, CY = 40,50
@@ -181,23 +242,33 @@ current_line = []
 drawing_lines = []
 drawing_color = []
 drawing_width = []
+old_notifications = []
+old_drawings = []
+old_receipts = []
 
 hug_start = None
 
 def current_drawing():
+    lcd.set_clip(CANVAS) #keeps wide strokes off the frame
     for index, line in enumerate(drawing_lines):
         for i in range(1, len(line)):
             pygame.draw.line(lcd, drawing_color[index], (320-line[i-1][0], 240-line[i-1][1]), (320-line[i][0], 240-line[i][1]),drawing_width[index])
     for i in range(1, len(current_line)):
         pygame.draw.line(lcd, current_color, (320-current_line[i-1][0], 240-current_line[i-1][1]),(320-current_line[i][0], 240-current_line[i][1]),current_width)
+    lcd.set_clip(None)
 
 
 #pygame setup
 pygame.init()
 pitft = pigame.PiTft()
 lcd = pygame.display.set_mode((320,240))
-font_text = pygame.font.Font(None, 15)
-eraser_text = pygame.font.Font(None, 13)
+page = make_page()
+#same font as the website
+FONT_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts", "Mansalva-Regular.ttf")
+font_text = pygame.font.Font(FONT_FILE, 13)
+eraser_text = pygame.font.Font(FONT_FILE, 9)
+banner_text = pygame.font.Font(FONT_FILE, 15)
+heart_text = pygame.font.Font(None, 20) #Mansalva has no heart symbol
 basic_background()
 selected_color_highlight(current_color, current_width)
 pygame.display.update()
@@ -211,7 +282,7 @@ GPIO.setup(5, GPIO.OUT, initial = GPIO.LOW)
 GPIO.setup(6, GPIO.OUT, initial = GPIO.LOW)
 GPIO.setup(13, GPIO.OUT, initial = GPIO.LOW) 
 GPIO.setup(19, GPIO.OUT, initial = GPIO.LOW)
-GPIO.setup(21, GPIO.IN, pull_up_down = GPIO.PUD_OFF)
+GPIO.setup(21, GPIO.IN, pull_up_down = GPIO.PUD_DOWN) #FSR: reads low until squeezed
 GPIO.setup(26, GPIO.OUT, initial = GPIO.LOW)
 
 def red_mood(channel):
@@ -229,7 +300,8 @@ def yellow_mood(channel):
 def pressed_hug(channel):
     global hug_start
     if GPIO.input(channel):
-        hug_start = time.monotonic()
+        if hug_start is None:
+            hug_start = time.monotonic()
     elif hug_start is not None:
         duration = time.monotonic() - hug_start
         hug_start = None
@@ -245,8 +317,7 @@ GPIO.add_event_detect(21, GPIO.BOTH, callback=pressed_hug, bouncetime = 50)
 code_run = True
 drawing = False
 active_notification = False
-active_drawing = None
-notification_message = ""
+active_drawing = False
 
 motor_off_time = None
 MAX_HUG = 10
@@ -258,23 +329,39 @@ while code_run:
     if motor_off_time is not None and time.monotonic() >= motor_off_time:
         GPIO.output(26, GPIO.LOW)
         motor_off_time = None
+        send_seen("hug")
 
     for event in pygame.event.get():
         if(event.type == MOUSEBUTTONDOWN):
             x,y = pygame.mouse.get_pos()
-            if active_drawing is not None:
+            if active_drawing:
                 if (x > 10 and x < 35 and y > 205 and y < 230):
-                    active_drawing = None
+                    old_drawings.pop()
+                    send_seen("drawing")
+                    if not old_drawings:
+                        active_drawing = False
+                continue
+
+            #CLOSE READ RECEIPT (touch is flipped from the display)
+            if old_receipts and (x > 195 and x < 310 and y < 32):
+                old_receipts.pop()
                 continue
 
             basic_background()
 
             if (x > 10 and x < 35 and y > 205 and y < 230 and active_notification):
-                active_notification = False
-                GPIO.output(5, GPIO.LOW)
-                GPIO.output(6, GPIO.LOW)
-                GPIO.output(13, GPIO.LOW)
-                GPIO.output(19, GPIO.LOW)
+                latest = old_notifications.pop()
+                send_seen(MOOD_KEYS[latest])
+                if not old_notifications:
+                    active_notification = False
+                if latest == "Hello":
+                    GPIO.output(5, GPIO.LOW)
+                elif latest == "I love you":
+                    GPIO.output(6, GPIO.LOW)
+                elif latest == "I miss you":
+                    GPIO.output(13, GPIO.LOW)
+                elif latest == "I'm proud of you":
+                    GPIO.output(19, GPIO.LOW)
 
 
             #DRAWING
@@ -288,13 +375,13 @@ while code_run:
             elif (x < 30 and y > 200 and y < 230):
                 current_color = BLACK
             elif (x < 30 and y > 175 and y < 185):
-                current_color = RED
+                current_color = PEN_RED
             elif (x < 30 and y > 140 and y < 170):
-                current_color = BLUE
+                current_color = PEN_BLUE
             elif (x < 30 and y > 110 and y < 140):
-                current_color = GREEN
+                current_color = PEN_GREEN
             elif (x < 30 and y > 80 and y < 110):
-                current_color = PURPLE
+                current_color = PEN_PURPLE
             elif (x < 30 and y > 40 and y < 70):
                 current_color = WHITE
                 current_width = 10
@@ -341,9 +428,26 @@ while code_run:
     selected_color_highlight(current_color, current_width)
     current_drawing()
     if active_notification:
-        notification(notification_message)
-    if active_drawing is not None:
-        drawing_popup(active_drawing)
+        latest = old_notifications[-1]
+        GPIO.output(5, GPIO.LOW)
+        GPIO.output(6, GPIO.LOW)
+        GPIO.output(13, GPIO.LOW)
+        GPIO.output(19, GPIO.LOW)
+        if latest == "Hello":
+            GPIO.output(5, GPIO.HIGH)
+        elif latest == "I love you":
+            GPIO.output(6, GPIO.HIGH)
+        elif latest == "I miss you":
+            GPIO.output(13, GPIO.HIGH)
+        elif latest == "I'm proud of you":
+            GPIO.output(19, GPIO.HIGH)
+        notification(latest)
+    if old_receipts:
+        receipt_box(old_receipts[-1])
+    if active_drawing:
+        drawing_popup(old_drawings[-1])
+    if motor_off_time is not None:
+        hug_banner()
     pygame.display.flip() 
 
     #MOOD DETECT
@@ -354,27 +458,24 @@ while code_run:
         
         if kind == "mood":
             if value == "hello":
-                notification_message = "Hello"
-                GPIO.output(5, GPIO.HIGH)
+                old_notifications.append("Hello")
             elif value == "love":
-                notification_message = "I love you"
-                GPIO.output(6, GPIO.HIGH)
+                old_notifications.append("I love you")
             elif value == "miss":
-                notification_message = "I miss you"
-                GPIO.output(13, GPIO.HIGH)
+                old_notifications.append("I miss you")
             elif value == "proud":
-                notification_message = "I'm proud of you"
-                GPIO.output(19, GPIO.HIGH)
+                old_notifications.append("I'm proud of you")
             else:
                 continue
             active_notification = True
         elif kind == "drawing":
             try:
-                active_drawing = {
+                old_drawings.append({
                     "lines": value["lines"],
                     "colors": value["colors"],
                     "widths": value["widths"],
-                }
+                })
+                active_drawing = True
             except (KeyError, TypeError):
                 print("Bad drawing message")
         elif kind == "hug":
@@ -384,6 +485,9 @@ while code_run:
                 motor_off_time = time.monotonic() + duration
             else:
                 print("Bad Hug Message")
+        elif kind == "seen":
+            if isinstance(value, str) and value in SEEN_TEXT:
+                old_receipts.append(SEEN_TEXT[value])
 
 shutdown_event.set()
 server_thread.join(timeout=2)

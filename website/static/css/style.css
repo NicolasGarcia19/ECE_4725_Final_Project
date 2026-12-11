@@ -94,6 +94,16 @@ body {
 .mood-btn[data-mood="miss"]  { background-color: #a9c6e8; }
 .mood-btn[data-mood="proud"] { background-color: #a8d5b0; }
 
+/* lit up like an LED: the pi sent this mood and it hasn't been closed yet */
+.mood-btn.lit {
+    box-shadow: 0 0 12px 4px var(--led);
+}
+
+.mood-btn[data-mood="hello"] { --led: #ffdd1f; }
+.mood-btn[data-mood="love"]  { --led: #ff4d4d; }
+.mood-btn[data-mood="miss"]  { --led: #4da3ff; }
+.mood-btn[data-mood="proud"] { --led: #3ddc6b; }
+
 /* marker colors + pen sizes */
 .swatches,
 .sizes {
@@ -159,6 +169,23 @@ body {
     cursor: default;
 }
 
+/* ---- drawing archive box: below the whiteboard, on the right ---- */
+#archive-btn {
+    position: absolute;
+    z-index: 1;
+    right: -3px;              /* lines up with the edge of the frame */
+    top: calc(100% + 18px);   /* just below the frame */
+    height: 32px;
+    padding: 0 12px;
+    border: 3px solid #2a2a2e;
+    background-color: white;
+    font-family: 'Mansalva', cursive;
+    font-size: 17px;
+    color: #3b3b40;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
 /* ---- hug heart ---- */
 .hug-area {
     display: flex;
@@ -213,8 +240,8 @@ body {
     color: #3b3b40;
 }
 
-/* Notification Banner: moods from the pi */
-#notification {
+/* Notification Banner: moods + hugs from the pi */
+.banner {
     /* placed relative to the whiteboard frame (.rectangle) */
     position: absolute;
     z-index: 10;
@@ -226,7 +253,7 @@ body {
     gap: 10px;
     max-width: calc(100% - 60px);
     box-sizing: border-box;
-    padding: 8px 34px 8px 12px;   /* extra room on the right for the x */
+    padding: 8px 12px;
     border: 3px solid #2a2a2e;
     background-color: white;
     font-family: 'Mansalva', cursive;
@@ -234,8 +261,25 @@ body {
     color: #3b3b40;
 }
 
+#notification {
+    padding-right: 34px;   /* extra room on the right for the x */
+}
+
+/* the whole whiteboard shakes while a hug from the pi is showing */
+.rectangle:has(#hug-notification:not([hidden])) {
+    animation: board-shake 0.3s linear infinite;
+}
+
+@keyframes board-shake {
+    0%   { transform: translate(0, 0) rotate(0deg); }
+    25%  { transform: translate(-4px, 2px) rotate(-0.4deg); }
+    50%  { transform: translate(3px, -2px) rotate(0.3deg); }
+    75%  { transform: translate(4px, 2px) rotate(-0.3deg); }
+    100% { transform: translate(0, 0) rotate(0deg); }
+}
+
 /* small x in the top-right corner */
-#notification-close {
+#notification-close, #drawing-popup-close, #receipt-close {
     position: absolute;
     top: 2px;
     right: 6px;
@@ -249,12 +293,17 @@ body {
     cursor: pointer;
 }
 
-#notification-close:hover {
+#notification-close:hover, #drawing-popup-close:hover, #receipt-close:hover {
     color: #c9605a;
 }
 
-#notification[hidden] {
+.banner[hidden] {
     display: none;
+}
+
+/* like the piTFT: a hug covers the mood banner, which comes back after */
+#hug-notification:not([hidden]) ~ #notification {
+    visibility: hidden;
 }
 
 /* little dot in the matching mood color */
@@ -272,6 +321,55 @@ body {
 #notification[data-mood="love"]::before  { background-color: #e8a0a0; }
 #notification[data-mood="miss"]::before  { background-color: #a9c6e8; }
 #notification[data-mood="proud"]::before { background-color: #a8d5b0; }
+
+/* Read receipt: bottom-right corner of the screen */
+#receipt {
+    position: fixed;
+    z-index: 10;
+    right: 20px;
+    bottom: 20px;
+    padding: 8px 30px 8px 12px;
+    border: 3px solid #2a2a2e;
+    background-color: white;
+    font-family: 'Mansalva', cursive;
+    font-size: 16px;
+    color: #3b3b40;
+}
+
+#receipt[hidden] {
+    display: none;
+}
+
+/* Notification Banner: doodles from the pi */
+#drawing-popup {
+    position: absolute;
+    z-index: 5;
+    inset: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border: 3px solid #2a2a2e;
+    background-color: white;
+    font-family: 'Mansalva', cursive;
+    font-size: 20px;
+    color: #3b3b40;
+}
+
+#drawing-popup[hidden] {
+    display: none;
+}
+
+.popup-title {
+    margin: 0;
+}
+
+#received-canvas {
+    width: 540px;
+    height: 360px;
+    border: 1px solid #2a2a2e;
+}
 
 h1 {
     text-align: center;
