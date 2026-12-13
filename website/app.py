@@ -1,6 +1,7 @@
 from flask import Flask, render_template, jsonify, request
 from gpiozero import LED
 from gpiozero import OutputDevice
+from pathlib import Path
 import socket
 import threading
 import time
@@ -54,6 +55,8 @@ def pi_listener():
                     try:
                         data = json.loads(msg)
                         add_message(data["type"], data["value"], "pi")
+                        if data["type"] == "drawing":
+                            save_drawing(data["value"])
                     except (json.JSONDecodeError, KeyError) as e:
                         print("Bad message from PiTFT:", msg, e)
 
@@ -125,6 +128,27 @@ def send_to_pitft(message):
     except OSError as e:
         print("TCP communication error:", e)
         return False
+
+# setting up the file for archived drawings
+ARCHIVE_FILE = Path(__file__).parent / "drawings.jsonl"
+archive_lock = threading.Lock()
+
+def save_drawing(drawing):
+    entry = {"value": drawing}
+    try:
+        with archive_lock, open(ARCHIVE_FILE, "a", encoding="utf-8") as x:
+            x.write(json.dumps(entry) + "\n")
+    except OSError as e:
+        print("Couldn't save drawing:", e)
+
+# saving archived drawings
+@app.route("/archive")
+def get_archive():
+    if not ARCHIVE_FILE.exists():
+        return jsonify([])
+    with archive_lock, open(ARCHIVE_FILE, encoding="utf-8") as f:
+        drawings = [json.loads(line) for line in f if line.strip()]
+    return jsonify(drawings[::-1])
 
 if __name__ == "__main__":
     # use_reloader=False: stops Flask from starting the file twice,

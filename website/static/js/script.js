@@ -268,28 +268,25 @@ const drawingPopupClose = document.getElementById('drawing-popup-close');
 const receivedCanvas = document.getElementById('received-canvas');
 const receivedCtx = receivedCanvas.getContext('2d');
 
-function drawReceived(drawing){
-    // wipe the previous doodle with white
-    receivedCtx.fillStyle = "white";
-    receivedCtx.fillRect(0, 0, receivedCanvas.width, receivedCanvas.height);
-    receivedCtx.lineCap = 'round';
-    receivedCtx.lineJoin = 'round';
-
-    // looping through each stroke and redrawing
-    drawing.lines.forEach(function (stroke, i){
+// draws a doodle on any canvas
+function paintDrawing(ctx, drawing, scale){
+    ctx.fillStyle = "white";
+    ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    drawing.lines.forEach((stroke, i) => {
         if (stroke.length === 0) return;
-        const rgb = drawing.colors[i];
-        receivedCtx.strokeStyle = `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`;
-        receivedCtx.lineWidth = drawing.widths[i] * PITFT_SCALE;
-
-        receivedCtx.beginPath();
-        receivedCtx.moveTo(stroke[0][0] * PITFT_SCALE, stroke[0][1] * PITFT_SCALE);
-        for (const point of stroke){
-            receivedCtx.lineTo(point[0] * PITFT_SCALE, point[1] * PITFT_SCALE);
-        }
-        receivedCtx.stroke();
+        ctx.strokeStyle = `rgb(${drawing.colors[i].join(",")})`;
+        ctx.lineWidth = drawing.widths[i] * scale;
+        ctx.beginPath();
+        ctx.moveTo(stroke[0][0] * scale, stroke[0][1] * scale);
+        for (const p of stroke) ctx.lineTo(p[0] * scale, p[1] * scale);
+        ctx.stroke();
     });
-    // popup shown
+}
+
+function drawReceived(drawing){
+    paintDrawing(receivedCtx, drawing, PITFT_SCALE);
     drawingPopup.hidden = false;
 }
 
@@ -439,3 +436,53 @@ async function checkMessages(){
 
 checkMessages();                    
 setInterval(checkMessages, 1000); //check every 1 second
+
+// -----DRAWING ARCHIVE-----
+const archiveBtn = document.getElementById('archive-btn');
+const archiveView = document.getElementById('archive-view');
+const archiveCanvas = document.getElementById('archive-canvas');
+const archiveCtx = archiveCanvas.getContext('2d');
+const archiveCount = document.getElementById('archive-count');
+const archivePrev = document.getElementById('archive-prev');
+const archiveNext = document.getElementById('archive-next');
+const drawingTools = document.querySelectorAll('.toolbar:not(.mood-toolbar) button, #send-btn');
+
+let archive = []; // newest first
+let archiveIndex = 0;
+
+function showArchiveDrawing(){
+    if (archive.length > 0) {
+        paintDrawing(archiveCtx, archive[archiveIndex].value, PITFT_SCALE);
+        archiveCount.textContent = `${archiveIndex + 1}/${archive.length}`;
+    } else {
+        archiveCtx.clearRect(0, 0, archiveCanvas.width, archiveCanvas.height);
+        archiveCount.textContent = "No drawings yet";
+    }
+    archivePrev.disabled = archiveIndex === 0;
+    archiveNext.disabled = archiveIndex >= archive.length - 1;
+}
+function setArchiveOpen(open){
+    archiveView.hidden = !open;
+    drawingTools.forEach((btn) => { btn.disabled = open; });
+    archiveBtn.textContent = open ? "Return" : "Drawing Archive";
+}
+
+archiveBtn.addEventListener("click", async () => {
+    if (!archiveView.hidden){
+        setArchiveOpen(false);
+        return;
+    }
+    try {
+        const response = await fetch("/archive");
+        if (!response.ok) throw new Error(`Server returned ${response.status}`);
+        archive = await response.json();
+        archiveIndex = 0;
+        showArchiveDrawing();
+        setArchiveOpen(true);
+    } catch (err){
+        console.log("Couldn't load archive:", err);
+    }
+});
+
+archivePrev.addEventListener("click", () => { archiveIndex--; showArchiveDrawing(); });
+archiveNext.addEventListener("click", () => { archiveIndex++; showArchiveDrawing(); });

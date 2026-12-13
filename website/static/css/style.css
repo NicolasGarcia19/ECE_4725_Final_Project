@@ -1,3 +1,8 @@
+@font-face {
+    font-family: 'Mansalva Full';
+    src: url('/static/fonts/Mansalva-Regular.ttf') format('truetype');
+}
+
 /* warm light-gray page with faint graph-paper lines */
 body {
   background-color: #f5f4f2;
@@ -369,6 +374,61 @@ body {
     width: 540px;
     height: 360px;
     border: 1px solid #2a2a2e;
+}
+
+/* drawing archive view */
+#archive-view {
+    position: absolute;
+    z-index: 2;
+    inset: 14px;
+    font-family: 'Mansalva', cursive;
+    font-size: 20px;
+    color: #3b3b40;
+}
+
+#archive-canvas {
+    display: block;
+    border: 3px solid #2a2a2e;
+    background-color: white;
+}
+
+#archive-count { 
+    position: absolute; 
+    left: 16px; 
+    bottom: 14px; 
+}
+
+/* arrow buttons */
+#archive-prev,
+#archive-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 60px;
+    height: 60px;
+    padding: 0;
+    border: 3px solid #2a2a2e;
+    background-color: white;
+    font-family: 'Mansalva Full', 'Mansalva', cursive;
+    font-size: 28px;
+    color: #3b3b40;
+    cursor: pointer;
+}
+
+#archive-prev { left: 0; }
+#archive-next { right: 0; }
+
+#archive-prev:disabled,
+#archive-next:disabled {
+    color: #c8c9cd;
+    cursor: default;
+}
+
+/* drawing tools can't be used in the archive */
+.toolbar button:disabled,
+#send-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 h1 {

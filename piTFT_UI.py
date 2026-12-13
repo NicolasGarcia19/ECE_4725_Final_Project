@@ -13,6 +13,8 @@ import json
 
 GPIO.setmode(GPIO.BCM)
 
+archived = False
+
 #TCP 
 HOST = "127.0.0.1"
 PORT =  5001
@@ -138,9 +140,13 @@ def basic_background():
         pygame.draw.rect(lcd, color, (0,y,8,25))
         pygame.draw.rect(lcd, BLACK, (0,y,8,25), 1)
     #Boxes
-    for box in ((290,210,30,30), (130,210,60,20), (130,10,60,20)):
+    for box in ((290,210,30,30), (130,210,60,20), (130,10,60,20), (193,209,95,25)):
         pygame.draw.rect(lcd, WHITE, box)
         pygame.draw.rect(lcd, BLACK, box, 2)
+    if archived:
+        for box in ((40,110,20,20), (260,110,20,20)):
+            pygame.draw.rect(lcd, WHITE, box)
+            pygame.draw.rect(lcd, BLACK, box, 2)
     #Color select
     for color, y in ((BLACK,25), (PEN_RED,55), (PEN_BLUE,85), (PEN_GREEN,115), (PEN_PURPLE,145)):
         pygame.draw.circle(lcd, color, (304, y), 11, 0)
@@ -164,9 +170,33 @@ def basic_background():
     text_surface = font_text.render('Send', True, BLACK)
     text_rect = text_surface.get_rect(center = (160, 220))
     lcd.blit(text_surface, text_rect)
-    text_surface = font_text.render('Clear', True, BLACK)
-    text_rect = text_surface.get_rect(center = (160, 20))
-    lcd.blit(text_surface, text_rect)
+    if not archived:
+        text_surface = font_text.render('Drawing Archive', True, BLACK)
+        text_rect = text_surface.get_rect(center = (240, 222))
+        lcd.blit(text_surface, text_rect)
+        text_surface = font_text.render('Clear', True, BLACK)
+        text_rect = text_surface.get_rect(center = (160, 20))
+        lcd.blit(text_surface, text_rect)
+    if archived:
+        text_surface = font_text.render('Return', True, BLACK)
+        text_rect = text_surface.get_rect(center = (240, 222))
+        lcd.blit(text_surface, text_rect)
+        text_surface = font_text.render('Archive', True, BLACK)
+        text_rect = text_surface.get_rect(center = (160, 20))
+        lcd.blit(text_surface, text_rect)
+
+        text_surface = font_text.render('\u2190', True, BLACK)
+        text_rect = text_surface.get_rect(center = (50,120))
+        lcd.blit(text_surface, text_rect)
+        text_surface = font_text.render('\u2192', True, BLACK)
+        text_rect = text_surface.get_rect(center = (270, 120))
+        lcd.blit(text_surface, text_rect)
+
+        
+        number_message = f"{printed_index}/{len(archived_drawings)}"
+        text_surface = font_text.render(number_message, True, BLACK)
+        text_rect = text_surface.get_rect(center = (50, 15))
+        lcd.blit(text_surface, text_rect)
 
 def selected_color_highlight(color, width):
     if color == BLACK: y_val = 25
@@ -236,6 +266,17 @@ def drawing_popup(d):
             pygame.draw.line(lcd, color, pts[i-1], pts[i], width)
     lcd.set_clip(None)
 
+def archived_drawing(d):
+    for line, color, width in zip(d["lines"], d["colors"], d["widths"]):
+        pts = [(40 + int(p[0]), 40 + int(p[1])) for p in line]
+        color = tuple(int(c) for c in color)
+        width = max(1, int(width))
+        if len(pts) == 1:
+            pygame.draw.circle(lcd, color, pts[0], max(1, width // 2))
+        for i in range(1, len(pts)):
+            pygame.draw.line(lcd, color, pts[i-1], pts[i], width)
+    lcd.set_clip(None)
+
 current_color = BLACK
 current_width = 2
 current_line = []
@@ -245,6 +286,8 @@ drawing_width = []
 old_notifications = []
 old_drawings = []
 old_receipts = []
+archived_drawings = []
+archived_index = 0
 
 hug_start = None
 
@@ -256,7 +299,6 @@ def current_drawing():
     for i in range(1, len(current_line)):
         pygame.draw.line(lcd, current_color, (320-current_line[i-1][0], 240-current_line[i-1][1]),(320-current_line[i][0], 240-current_line[i][1]),current_width)
     lcd.set_clip(None)
-
 
 #pygame setup
 pygame.init()
@@ -336,7 +378,8 @@ while code_run:
             x,y = pygame.mouse.get_pos()
             if active_drawing:
                 if (x > 10 and x < 35 and y > 205 and y < 230):
-                    old_drawings.pop()
+                    latest = old_drawings.pop()
+                    archived_drawings.append(latest)
                     send_seen("drawing")
                     if not old_drawings:
                         active_drawing = False
@@ -408,6 +451,21 @@ while code_run:
                             "widths": drawing_width
                         },
                     })
+            elif (x > 32 and x < 127 and y > 6 and y < 31):
+                if (len(archived_drawings) != 0 and not archived):
+                    archived = True
+                    archived_index = len(archived_drawings) - 1
+                    printed_index = 1
+                elif archived:
+                    archived = False
+            elif (x > 240 and x < 300 and y > 90 and y < 150):
+                if archived_index + 1 < len(archived_drawings):
+                    archived_index = archived_index + 1
+                    printed_index = printed_index - 1
+            elif (x > 20 and x < 80 and y > 90 and y < 150):
+                if archived_index - 1 > -1:
+                    archived_index = archived_index - 1
+                    printed_index = printed_index + 1
 
             if (len(drawing_width) != 0):
                 if len(drawing_width) > 1 and drawing_width[-1] == 10:
@@ -419,14 +477,15 @@ while code_run:
                 drawing_color.append(current_color)
                 drawing_width.append(current_width)
                 current_line = []
-    if drawing:
+    if drawing and not archived:
         x,y = pygame.mouse.get_pos()
 
         if (x > 40 and x < 280 and y > 40 and y < 200):
             current_line.append((x,y))
     basic_background()
     selected_color_highlight(current_color, current_width)
-    current_drawing()
+    if not archived:
+        current_drawing()
     if active_notification:
         latest = old_notifications[-1]
         GPIO.output(5, GPIO.LOW)
@@ -448,6 +507,10 @@ while code_run:
         drawing_popup(old_drawings[-1])
     if motor_off_time is not None:
         hug_banner()
+    if archived:
+        archived_drawing(archived_drawings[archived_index])
+
+
     pygame.display.flip() 
 
     #MOOD DETECT

@@ -95,6 +95,13 @@
     </div>
 
     <canvas id="doodle-canvas" width="720" height="480"></canvas>
+    <!-- archived drawings -->
+    <div id="archive-view" hidden>
+      <canvas id="archive-canvas" width="720" height="480"></canvas>
+      <span id="archive-count"></span>
+      <button id="archive-prev" aria-label="Newer drawing">&larr;</button>
+      <button id="archive-next" aria-label="Older drawing">&rarr;</button>
+    </div>
     <button id="archive-btn">Drawing Archive</button>
     <button id="send-btn">Send ✈</button>
   </div>
@@ -116,6 +123,5 @@
   </div>
   <script src="/static/js/script.js"></script>
 </body>
-
 
 </html>
