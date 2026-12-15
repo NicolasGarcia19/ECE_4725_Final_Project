@@ -124,9 +124,24 @@
                   <p class="caption">Black arrows carry messages from the website to the hardware, and pink arrows carry them back.</p>
               </div>
 
+              <h3>Interface design</h3>
+              <p>From the start, we wanted the two screens to feel like halves of the same object rather than two random apps. We brainstormed a few looks and settled on a whiteboard, since it fits the idea of leaving little notes and drawings for someone.</p>
+              <p>The website is a whiteboard on graph paper. A 720&times;480 drawing canvas sits in a wood-grain frame with a marker tray underneath. On the left is a toolbar with Clear, Eraser, five marker colors and two pen sizes, and on the right are four mood buttons. Under the canvas are a Send button, a Drawing Archive button, and a heart you hold down to send a hug. The lettering is handwritten in the Mansalva font, and each mood has its own soft pastel color. When you hover over the canvas, the cursor turns into a pencil, and it flips around to the eraser end when the eraser is on.</p>
+              <div class="figure">
+                  <img class="img-rounded" src="pics/website_screen.jpg" alt="The Linked Devices website, a wooden-framed whiteboard with pen colors and sizes on the left, Hello, I love you, I miss you and I'm proud of you mood buttons on the right, a Send button, a Drawing Archive button, and a heart to hold for a hug" style="width:100%; max-width:800px; margin-top:20px;">
+                  <p class="figtitle">Figure 4. The website</p>
+                  <p class="caption">The same whiteboard look carries over to the piTFT in Figure 5.</p>
+              </div>
+              <p class="todo">TODO: piTFT side.</p>
+              <div class="figure">
+                  <img class="img-rounded" src="pics/pitft_screen.jpg" alt="The piTFT touchscreen showing the same whiteboard layout with Send, Drawing Archive and Quit buttons, pen colors, and a Recipient received Hug read receipt" style="width:100%; max-width:420px; margin-top:20px;">
+                  <p class="figtitle">Figure 5. The piTFT screen</p>
+                  <p class="caption">A &ldquo;Recipient received&rdquo; read receipt for a hug is showing in the corner.</p>
+              </div>
+
               <h3>Software</h3>
               <h4 class="sub">Website</h4>
-              <p>The website is a single page built with HTML, CSS and JavaScript, and it's designed to look like a whiteboard. There's a 720&times;480 drawing canvas in a wooden frame, a toolbar with Clear, Eraser, five marker colors and two pen sizes, four mood buttons, a Send button, a Drawing Archive button, and a heart you hold down to send a hug. The drawing tools (Clear, Eraser, colors and pen sizes) only change the canvas. Send, the mood buttons and the heart each send a small JSON message to the Flask server using <code>fetch()</code>.</p>
+              <p>The website is a single page built with HTML, CSS and JavaScript. The drawing tools only change the canvas. Send, the mood buttons and the heart each send a small JSON message to the Flask server using <code>fetch()</code>.</p>
               <p>To get messages from the Pi, the page checks with Flask once per second (<code>GET /messages?after=&lt;last id&gt;</code>). We considered pushing messages to the browser instantly with something like WebSockets, but polling was much simpler to build and was fast enough, since messages show up within about a second. Every message has an id that counts up, and the page only ever asks for messages newer than the last one it saw, so while the page is open, it never shows the same message twice.</p>
               <p>We also had to decide what happens when several messages pile up. At first, each new message replaced the last one, so we switched to stacking them. Each new mood or doodle goes on top, and closing it reveals the one underneath. The page also remembers closed messages in the browser's local storage, so they don't come back after a refresh.</p>
               <h4 class="sub">Flask server</h4>
@@ -156,7 +171,7 @@
               <p><b>From the Pi to the website.</b> Flask runs a second thread that listens on port 5003. When the piTFT program sends something, this listener repackages it into a record with an id, its type and value, who sent it, and a timestamp, and adds it to a shared message list. Since the listener and the web routes both use this list, a lock makes sure only one of them touches it at a time. The browser then picks up the new record on its next check.</p>
               <div class="figure">
                   <img src="pics/inside_the_pi.png" alt="Inside the Raspberry Pi. Flask's web routes forward messages over TCP port 5001 to the piTFT program's TCP server thread, which puts them in a queue for the main loop that drives the screen, LEDs and motor. Input handlers send button and sensor events over TCP port 5003 to Flask's listener thread, which adds them to a lock-protected message list that the web routes read when the browser polls." style="width:100%; max-width:1000px; margin-top:30px;">
-                  <p class="figtitle">Figure 4. Inside the Raspberry Pi</p>
+                  <p class="figtitle">Figure 6. Inside the Raspberry Pi</p>
                   <p class="caption">Flask and the piTFT program never share memory. They only talk over TCP ports 5001 and 5003.</p>
               </div>
 
@@ -164,12 +179,12 @@
               <p class="todo">TODO: wiring and why we used the piTFT buttons.</p>
               <div class="figure">
                   <img src="pics/circuit_diagram.png" alt="Circuit diagram. The yellow, red and blue LEDs connect from GPIO 5, 6 and 13 through 1 kilohm resistors to ground, and the green LED connects the same way from GPIO 19. The force sensor runs from 3.3 volts to GPIO 21, with a 47 kilohm pull-down resistor from GPIO 21 to ground. The vibration motor connects from GPIO 26 to ground. The piTFT touchscreen and its four buttons on GPIO 17, 22, 23 and 27 plug into the 40-pin header through the ribbon cable." style="width:100%; max-width:1000px; margin-top:30px;">
-                  <p class="figtitle">Figure 5. Circuit diagram</p>
+                  <p class="figtitle">Figure 7. Circuit diagram</p>
                   <p class="caption">Each LED has its own 1 k&Omega; resistor, and the force sensor uses a 47 k&Omega; pull-down so GPIO 21 reads low when nobody is squeezing.</p>
               </div>
               <div class="figure">
                   <img class="img-rounded" src="pics/hardware_setup.jpg" alt="Top view of the hardware, showing the Raspberry Pi with the piTFT touchscreen in a red case, connected by a ribbon cable to a breadboard with four LEDs and resistors, the force sensor, and the vibration motor" style="width:100%; max-width:600px; margin-top:30px;">
-                  <p class="figtitle">Figure 6. Hardware setup</p>
+                  <p class="figtitle">Figure 8. Hardware setup</p>
                   <p class="caption">The piTFT sits on the Pi, and a ribbon cable brings the GPIO pins to the breadboard.</p>
               </div>
 
@@ -186,27 +201,13 @@
               <p class="todo">TODO: Pi side (force sensor, motor).</p>
               <div class="figure">
                   <img src="pics/hug_both_ways.png" alt="Timeline of a hug sent both ways. In black, the website user holds the heart for 3 seconds, the browser posts /hug to Flask, Flask sends it over TCP port 5001 to the piTFT program, which turns GPIO 26 on to buzz the motor for 3 seconds, then sends a read receipt back over TCP port 5003 that the browser picks up on its next poll. In pink, squeezing the force sensor on GPIO 21 sends a hug over TCP port 5003 to Flask, the browser picks it up and shows Hug in progress, then posts /seen, which Flask forwards over TCP port 5001 so the piTFT shows the read receipt." style="width:100%; max-width:750px; margin-top:30px;">
-                  <p class="figtitle">Figure 7. Sending a hug, both ways</p>
+                  <p class="figtitle">Figure 9. Sending a hug, both ways</p>
                   <p class="caption">Black shows a hug sent from the website and pink shows one sent from the Pi. Each ends with a read receipt going back.</p>
               </div>
               <h4 class="sub">Read receipts</h4>
               <p><b>On the website,</b> when you close a mood or a doodle, or when a hug finishes, the page sends a <code>seen</code> message to <code>/seen</code>, and Flask passes it on to the Pi. When a <code>seen</code> message comes back from the Pi, a small box in the corner says &ldquo;Recipient received&rdquo; along with what they saw.</p>
               <p class="todo">TODO: Pi side.</p>
 
-              <h3>Interface design</h3>
-              <p>From the start, we wanted the two screens to feel like halves of the same object rather than two random apps. We brainstormed a few looks and settled on a whiteboard, since it fits the idea of leaving little notes and drawings for someone.</p>
-              <p>The website is a whiteboard on graph paper, with a wood-grain frame, a marker tray under the canvas, handwritten lettering in the Mansalva font, and a soft pastel color for each mood. When you hover over the canvas, the cursor turns into a pencil, and it flips around to the eraser end when the eraser is on.</p>
-              <div class="figure">
-                  <img class="img-rounded" src="pics/website_screen.jpg" alt="The Linked Devices website, a wooden-framed whiteboard with pen colors and sizes on the left, Hello, I love you, I miss you and I'm proud of you mood buttons on the right, a Send button, a Drawing Archive button, and a heart to hold for a hug" style="width:100%; max-width:800px; margin-top:20px;">
-                  <p class="figtitle">Figure 8. The website</p>
-                  <p class="caption">Mood buttons are on the right and the heart for hugs is under the canvas.</p>
-              </div>
-              <p class="todo">TODO: piTFT side.</p>
-              <div class="figure">
-                  <img class="img-rounded" src="pics/pitft_screen.jpg" alt="The piTFT touchscreen showing the same whiteboard layout with Send, Drawing Archive and Quit buttons, pen colors, and a Recipient received Hug read receipt" style="width:100%; max-width:420px; margin-top:20px;">
-                  <p class="figtitle">Figure 9. The piTFT screen</p>
-                  <p class="caption">A &ldquo;Recipient received&rdquo; read receipt for a hug is showing in the corner.</p>
-              </div>
       </div>
 
     <hr id='testing'>
