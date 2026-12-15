@@ -121,3 +121,10 @@ pre.code {
     white-space: pre-wrap;
   }
 }
+
+.caption {
+  text-align: center;
+  color: #66666b;
+  max-width: 700px;
+  margin: 0 auto 10px;
+}

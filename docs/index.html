@@ -88,6 +88,8 @@
       <div class="row">
           <div class="col-md-4" style="text-align:center;">
           <img class="img-rounded" src="pics/demo.jpg" alt="The Linked Devices website open on a laptop next to the Raspberry Pi's piTFT touchscreen, showing matching whiteboard layouts" style="width:100%;">
+          <h4>Figure 1. The two linked devices</h4>
+          <p class="caption">The website on a laptop and the Pi with its piTFT touchscreen use the same whiteboard layout.</p>
           </div>
           <div class="col-md-8" style="font-size:18px;">
           <h2>Project Objective</h2>
@@ -104,13 +106,27 @@
               <p>We started by brainstorming what would actually feel personal to receive. Plain text was out, since that's just texting again. We landed on three kinds of messages, <b>moods</b> for a quick &ldquo;thinking of you,&rdquo; <b>doodles</b> for something more creative, and <b>hugs</b> for something you can physically feel. We also wanted <b>read receipts</b>, so the sender always knows their message got through.</p>
               <p>Next we had to figure out how the two sides would talk to each other. The website needed a web server, and we went with Flask because it's lightweight and written in Python, just like the rest of our Pi code. So two programs run on the Pi. One is the Flask server, which hosts the website and handles everything the browser sends. The other is the piTFT program, which draws the touchscreen interface and controls the GPIO pins. The browser talks to Flask over HTTP, and Flask and the piTFT program talk to each other over TCP sockets.</p>
               <div class="figure">
+                  <img src="pics/early_diagram.png" alt="Our first block diagram. A smartphone app with draw, mood and hug sends messages to a Pi communication hub that stores and delivers them, which connects to a Raspberry Pi device with a touchscreen, buttons and a squeeze pad. Below, the recipient views and acknowledges the message and the sender sees Seen." style="width:100%; max-width:900px;">
+                  <h4>Figure 2. Our first block diagram</h4>
+                  <p class="caption">An early sketch of the system, drawn before we wrote any code.</p>
+              </div>
+              <p>Our first diagram had the right pieces, but a few things changed once we started building.</p>
+              <ul>
+                  <li><b>An app became a website.</b> We planned a smartphone app, but a website served by the Pi was much faster to build and works on any phone or laptop without installing anything.</li>
+                  <li><b>The hub moved onto the Pi.</b> The &ldquo;Pi Communication Hub&rdquo; turned into the Flask server, running on the same Pi as the touchscreen program instead of being its own separate piece.</li>
+                  <li><b>The hub stores less than we planned.</b> Flask keeps recent messages in a list in memory and only saves doodles to a file, since the browser picks up new messages within a second anyway.</li>
+                  <li><b>The Pi got outputs too.</b> The first diagram only showed inputs (touchscreen, buttons, squeeze pad). The final device also lights up LEDs for moods and buzzes a vibration motor for hugs.</li>
+                  <li><b>&ldquo;Seen&rdquo; works both ways.</b> Read receipts were a separate step at the bottom, but they ended up as just another message type, sent the same way as moods, doodles and hugs, in either direction.</li>
+              </ul>
+              <div class="figure">
                   <img src="pics/system_overview.png" alt="System overview. The browser sends HTTP requests to the Flask server on the Raspberry Pi, which forwards them over TCP to the piTFT program that controls the LEDs and motor. Button presses and sensor squeezes travel back over TCP to Flask, and the browser polls for them every second." style="width:100%; max-width:1000px;">
-                  <h4>System Overview</h4>
+                  <h4>Figure 3. System overview</h4>
+                  <p class="caption">Black arrows carry messages from the website to the hardware, and pink arrows carry them back.</p>
               </div>
 
               <h3>Software</h3>
               <h4 class="sub">Website</h4>
-              <p>The website is a single page built with HTML, CSS and JavaScript, and it's designed to look like a whiteboard. There's a 720&times;480 drawing canvas in a wooden frame, a toolbar with Clear, Eraser, five marker colors and two pen sizes, four mood buttons, a Send button, a Drawing Archive button, and a heart you hold down to send a hug. Every button sends a small JSON message to the Flask server using <code>fetch()</code>.</p>
+              <p>The website is a single page built with HTML, CSS and JavaScript, and it's designed to look like a whiteboard. There's a 720&times;480 drawing canvas in a wooden frame, a toolbar with Clear, Eraser, five marker colors and two pen sizes, four mood buttons, a Send button, a Drawing Archive button, and a heart you hold down to send a hug. The drawing tools (Clear, Eraser, colors and pen sizes) only change the canvas. Send, the mood buttons and the heart each send a small JSON message to the Flask server using <code>fetch()</code>. The canvas listens for pointer events, so you can draw with a mouse or a finger.</p>
               <p>To get messages from the Pi, the page checks with Flask once per second (<code>GET /messages?after=&lt;last id&gt;</code>). We considered pushing messages to the browser instantly with something like WebSockets, but polling was much simpler to build and was fast enough for now. Every message has an id that counts up, so the page only ever asks for messages newer than the last one it saw and never shows the same message twice.</p>
               <p>We also had to decide what happens when several messages pile up. We chose to stack them. Each new mood or doodle goes on top, and closing it reveals the one underneath, so nothing gets lost. Early on, we noticed that refreshing the page brought back messages we had already closed. To fix that, the page now remembers which messages were closed in the browser's local storage and skips them when it reloads.</p>
               <h4 class="sub">Flask server</h4>
@@ -128,28 +144,31 @@
                   </tbody>
               </table>
               <p>For doodles, hugs and read receipts, Flask checks the message before passing it on. It replies with an error if the message is malformed (400) or if the piTFT program can't be reached (502).</p>
-              <p>Our first version of Flask controlled the LEDs directly. That worked until we tried running Flask and the piTFT program at the same time. Both programs wanted the same GPIO pins, and only one of them could have them. This was the trickiest problem we ran into. Our fix was to make the piTFT program the only one that touches the hardware, and to have Flask just pass messages along. Flask also runs with its auto-reloader turned off, because the reloader starts the program twice, which would try to grab the pins twice.</p>
+              <p>Our first version of Flask controlled the LEDs directly. That worked until we tried running Flask and the piTFT program at the same time. Both programs wanted the same GPIO pins, and only one of them could have them. This was the trickiest problem we ran into. Our fix was to make the piTFT program the only one that touches the hardware, and to have Flask just pass messages along. Flask also runs with its auto-reloader turned off. The reloader starts the program twice, and the second copy would try to open the same listening port (5003) and crash.</p>
               <h4 class="sub">piTFT program</h4>
               <p class="todo">TODO. How the piTFT program works, including the touchscreen interface, the main loop, touch handling, and how it drives the LEDs and motor.</p>
               <h4 class="sub">Communication between the website and the Pi</h4>
-              <p>This was one of the bigger decisions. Since Flask and the piTFT program are separate programs, they can't just share variables, so they need some way to send messages. We looked at MQTT, which is popular for IoT projects, but it needs a separate broker running in the middle. We ended up using plain TCP sockets instead. They're simple, reliable and built into Python, and because TCP works across any network, it keeps the door open for putting the two sides on different Wi-Fi networks in the future.</p>
-              <p>Every message is one line of JSON with a type and a value, such as <code>{"type": "hug", "value": 3.2}</code>. The very first test just sent a hard-coded &ldquo;Hello&rdquo; to check that the connection worked at all, and that test is how we caught a typo in the Pi's address (<code>127.0.01</code> instead of <code>127.0.0.1</code>). We also originally ran Flask on port 5001, which is the same port the piTFT program listens on, so we moved Flask to 5002.</p>
+              <p>This was one of the bigger decisions. Since Flask and the piTFT program are separate programs, they can't just share variables, so they need some way to send messages. We looked at MQTT, which is popular for IoT projects, but it needs a separate broker running in the middle. We ended up using plain TCP sockets instead. They're simple, reliable and built into Python, and since both programs run on the same Pi, we didn't need anything heavier.</p>
+              <p>Doodles, hugs and read receipts are sent as one line of JSON with a type and a value, such as <code>{"type": "hug", "value": 3.2}</code>. Moods are simpler. Flask sends just the mood's name, like <code>love</code>, and the piTFT program wraps it into the same type-and-value form when it arrives. The very first test just sent a hard-coded &ldquo;Hello&rdquo; to check that the connection worked at all, and that test is how we caught a typo in the Pi's address (<code>127.0.01</code> instead of <code>127.0.0.1</code>). We also originally ran Flask on port 5001, which is the same port the piTFT program listens on, so we moved Flask to 5002.</p>
               <p><b>From the website to the Pi.</b> When the browser sends an action, Flask opens a connection to the piTFT program on port 5001, sends the message and closes the connection. For doodles, hugs and read receipts, Flask also tells the browser whether the message made it.</p>
               <p><b>From the Pi to the website.</b> Flask runs a second thread that listens on port 5003. When the piTFT program sends something, this listener repackages it into a record with an id, its type and value, who sent it, and a timestamp, and adds it to a shared message list. Since the listener and the web routes both use this list, a lock makes sure only one of them touches it at a time. The browser then picks up the new record on its next check.</p>
               <div class="figure">
                   <img src="pics/inside_the_pi.png" alt="Inside the Raspberry Pi. Flask's web routes forward messages over TCP port 5001 to the piTFT program's TCP server thread, which puts them in a queue for the main loop that drives the screen, LEDs and motor. Input handlers send button and sensor events over TCP port 5003 to Flask's listener thread, which adds them to a lock-protected message list that the web routes read when the browser polls." style="width:100%; max-width:1000px; margin-top:30px;">
-                  <h4>Inside the Raspberry Pi</h4>
+                  <h4>Figure 4. Inside the Raspberry Pi</h4>
+                  <p class="caption">Flask and the piTFT program never share memory. They only talk over TCP ports 5001 and 5003.</p>
               </div>
 
               <h3>Hardware</h3>
               <p class="todo">TODO. How the hardware is wired and why, covering the LEDs and resistors, the force sensor and pull-down resistor, the vibration motor, and the piTFT buttons. Include the decision to measure hugs by length because there was no ADC to read the force sensor's pressure, and using the piTFT's buttons plus LEDs to make the most of the parts we had.</p>
               <div class="figure">
                   <img src="pics/circuit_diagram.png" alt="Circuit diagram. The yellow, red and blue LEDs connect from GPIO 5, 6 and 13 through 1 kilohm resistors to ground, and the green LED connects the same way from GPIO 19. The force sensor runs from 3.3 volts to GPIO 21, with a 47 kilohm pull-down resistor from GPIO 21 to ground. The vibration motor connects from GPIO 26 to ground. The piTFT touchscreen and its four buttons on GPIO 17, 22, 23 and 27 plug into the 40-pin header through the ribbon cable." style="width:100%; max-width:1000px; margin-top:30px;">
-                  <h4>Circuit Diagram</h4>
+                  <h4>Figure 5. Circuit diagram</h4>
+                  <p class="caption">Each LED has its own 1 k&Omega; resistor, and the force sensor uses a 47 k&Omega; pull-down so GPIO 21 reads low when nobody is squeezing.</p>
               </div>
               <div class="figure">
                   <img class="img-rounded" src="pics/hardware_setup.jpg" alt="Top view of the hardware, showing the Raspberry Pi with the piTFT touchscreen in a red case, connected by a ribbon cable to a breadboard with four LEDs and resistors, the force sensor, and the vibration motor" style="width:100%; max-width:600px; margin-top:30px;">
-                  <h4>Hardware Setup</h4>
+                  <h4>Figure 6. Hardware setup</h4>
+                  <p class="caption">The piTFT sits on the Pi, and a ribbon cable brings the GPIO pins to the breadboard.</p>
               </div>
 
               <h3>Features</h3>
@@ -158,14 +177,15 @@
               <p class="todo">TODO. Pi side of moods, with the four piTFT buttons, the LEDs, and the notification on the touchscreen.</p>
               <h4 class="sub">Doodles</h4>
               <p><b>On the website,</b> we save each stroke as a list of points, along with its color and pen size. That way, a doodle can be redrawn at any size. When you press Send, the page shrinks every point by a factor of three to fit the piTFT's 240&times;160 drawing area. We picked three because it divides both sizes evenly (720&times;480 down to 240&times;160), which made the math easy on both ends. The page also converts the colors to RGB and turns eraser strokes into white strokes, then sends everything to <code>/drawing</code>. Doodles from the Pi arrive at piTFT size and get scaled back up by three.</p>
-              <p>Each side keeps an archive of the doodles it receives. Since every doodle was already JSON, it made sense to save them to a file, with one doodle per line (<code>drawings.jsonl</code>). The website's Drawing Archive reads that file and lets you flip through past doodles. While the archive is open, the drawing tools are turned off, so you can't accidentally draw on or send an old doodle.</p>
+              <p>Both sides keep an archive of the doodles they receive, but only the website's is saved to a file. When a doodle arrives from the Pi, Flask adds it to <code>drawings.jsonl</code>. Since every doodle was already JSON, it made sense to store them one per line, and the archive survives a restart. The Pi keeps its archive in memory, so it's cleared when the piTFT program quits. The website's Drawing Archive reads that file and lets you flip through past doodles. While the archive is open, the drawing tools are turned off, so you can't accidentally draw on or send an old doodle.</p>
               <p class="todo">TODO. Pi side of doodles, including drawing on the touchscreen, showing received doodles, and the Pi's own archive.</p>
               <h4 class="sub">Hugs</h4>
               <p><b>On the website,</b> the page times how long you hold the heart and sends that length to <code>/hug</code>. Taps shorter than 0.1 seconds are ignored, so a quick accidental tap doesn't count as a hug. When a hug comes in from the Pi, a &ldquo;Hug in progress&rdquo; banner stays up for as long as the hug lasted, then sends a read receipt on its own. We capped hugs at 10 seconds just so they can't go on forever.</p>
               <p class="todo">TODO. Pi side of hugs, including timing a squeeze on the force sensor and running the vibration motor.</p>
               <div class="figure">
                   <img src="pics/hug_both_ways.png" alt="Timeline of a hug sent both ways. In black, the website user holds the heart for 3 seconds, the browser posts /hug to Flask, Flask sends it over TCP port 5001 to the piTFT program, which turns GPIO 26 on to buzz the motor for 3 seconds, then sends a read receipt back over TCP port 5003 that the browser picks up on its next poll. In pink, squeezing the force sensor on GPIO 21 sends a hug over TCP port 5003 to Flask, the browser picks it up and shows Hug in progress, then posts /seen, which Flask forwards over TCP port 5001 so the piTFT shows the read receipt." style="width:100%; max-width:750px; margin-top:30px;">
-                  <h4>Sending a Hug, Both Ways</h4>
+                  <h4>Figure 7. Sending a hug, both ways</h4>
+                  <p class="caption">Black shows a hug sent from the website and pink shows one sent from the Pi. Each ends with a read receipt going back.</p>
               </div>
               <h4 class="sub">Read receipts</h4>
               <p><b>On the website,</b> when you close a mood or a doodle, or when a hug finishes, the page sends a <code>seen</code> message to <code>/seen</code>, and Flask passes it on to the Pi. When a <code>seen</code> message comes back from the Pi, a small box in the corner says &ldquo;Recipient received&rdquo; along with what they saw.</p>
@@ -181,14 +201,14 @@
 
       <div class="design">
               <h2>Testing</h2>
-              <p>We tested every feature as we built it, and then went looking for edge cases. Most of the bugs we found were small details that only showed up when we used the system in ways we hadn't planned for.</p>
+              <p>We tested every feature as we built it, and then went looking for edge cases. Some tests passed on the first try, and others turned up bugs that we fixed and then tested again. Most of the bugs were small details that only showed up when we used the system in ways we hadn't planned for.</p>
               <h4 class="sub">Website and Flask server</h4>
               <p>While building the connection, we tested one step at a time. We sent a message from the browser, then watched Flask's terminal output and the piTFT to make sure it arrived. After that, we tested each feature in both directions. Here are some of the edge cases we checked.</p>
               <ul>
                   <li><b>Stacked notifications.</b> We sent several moods or doodles before closing the first one, then made sure they came up in the right order as each one is closed.</li>
                   <li><b>Rapid-fire messages.</b> We sent lots of messages one after another without clearing any notifications, to make sure none got dropped or shown twice.</li>
                   <li><b>Drawing archive.</b> We opened the archive and made sure you can't draw on it, send from it, or accidentally save over a past doodle.</li>
-                  <li><b>Refreshing the page.</b> We made sure messages that were already closed don't pop up again after a reload.</li>
+                  <li><b>Refreshing the page.</b> We made sure messages that were already closed don't pop up again after a reload. This one failed at first, since every reload brought back old messages. We fixed it by remembering closed messages in the browser's local storage.</li>
                   <li><b>Read receipts.</b> We closed moods and doodles and finished hugs, then checked that the receipt shows up on the other side.</li>
               </ul>
               <p class="todo">TODO. Testing on the piTFT and hardware side.</p>
@@ -202,11 +222,13 @@
               <div class="row" style="margin-top:30px;">
                   <div class="col-md-8">
                       <img class="img-rounded" src="pics/website_screen.jpg" alt="The Linked Devices website, a wooden-framed whiteboard with pen colors and sizes on the left, Hello, I love you, I miss you and I'm proud of you mood buttons on the right, a Send button, a Drawing Archive button, and a heart to hold for a hug" style="width:100%;">
-                      <h4>Website</h4>
+                      <h4>Figure 8. The website</h4>
+                      <p class="caption">Mood buttons are on the right and the heart for hugs is under the canvas.</p>
                   </div>
                   <div class="col-md-4">
                       <img class="img-rounded" src="pics/pitft_screen.jpg" alt="The piTFT touchscreen showing the same whiteboard layout with Send, Drawing Archive and Quit buttons, pen colors, and a Recipient received Hug read receipt" style="width:100%;">
-                      <h4>piTFT screen</h4>
+                      <h4>Figure 9. The piTFT screen</h4>
+                      <p class="caption">A &ldquo;Recipient received&rdquo; read receipt for a hug is showing in the corner.</p>
                   </div>
               </div>
       </div>
@@ -218,7 +240,7 @@
               <p class="todo">TODO. What we learned, how the final system turned out, and what definitely didn't work.</p>
               <h2>Future Work</h2>
               <ul>
-                  <li><b>Different networks.</b> Right now the phone or laptop has to be on the same network as the Pi. We'd like the two sides to work from anywhere, which is part of why we picked TCP.</li>
+                  <li><b>Different networks.</b> Right now the phone or laptop has to be on the same network as the Pi. We'd like the two sides to work from anywhere, which would mean making the Flask server reachable from outside the local network, for example by hosting it online.</li>
                   <li><b>Instant updates.</b> Replace the once-a-second polling with something like WebSockets, so messages show up on the website the moment they're sent.</li>
               </ul>
               <p class="todo">TODO. Any other future work ideas.</p>
@@ -230,13 +252,13 @@
           <h2>Work Distribution</h2>
           <div style="text-align:center;">
               <img class="img-rounded" src="pics/team.jpg" alt="Project team photo with the finished Linked Devices setup on the lab bench" style="width:80%;">
-              <h4>Project group picture</h4>
+              <h4>Figure 10. Sumaia (left) and Nicolas (right) with the finished project</h4>
           </div>
           <div class="col-md-6" style="font-size:16px">
               <img class="img-rounded" src="pics/sumaia.jpg" alt="Sumaia Jewena" width="240" height="240">
               <h3>Sumaia Jewena</h3>
               <p class="lead">saj93@cornell.edu</p>
-              <p>Built the website and the Flask server.
+              <p>Built the website, including the whiteboard design, drawing tools, mood buttons, hug button, notifications, read receipts and drawing archive. Wrote the Flask server and the messaging between the website and the Pi, both sending messages to the piTFT program and repackaging messages from the Pi for the website. Made the report's diagrams.</p>
           </div>
           <div class="col-md-6" style="font-size:16px">
               <img class="img-rounded" src="pics/b.png" alt="Placeholder image" width="240" height="240">
@@ -1016,7 +1038,7 @@ def get_archive():
 
 if __name__ == &quot;__main__&quot;:
     # use_reloader=False: stops Flask from starting the file twice,
-    # which would try to grab the same GPIO pins twice
+    # which would try to open the port 5003 listener twice
     threading.Thread(target = pi_listener, daemon = True).start()
     app.run(host=&quot;0.0.0.0&quot;, port=5002, debug=True, use_reloader=False)</code></pre>
               <h3 class="code-title">The website page <small>website/templates/index.html</small></h3>
@@ -1168,14 +1190,15 @@ let drawingColors = []
 let drawingWidths = []
 let currentLine = []
 
-canvas.addEventListener(&quot;mousedown&quot;, (e) =&gt; {
+canvas.addEventListener(&quot;pointerdown&quot;, (e) =&gt; {
     isDrawing = true;
+    canvas.setPointerCapture(e.pointerId);
     line.beginPath();
     line.moveTo(e.offsetX, e.offsetY);
     currentLine = [[e.offsetX, e.offsetY]];
 });
 
-canvas.addEventListener(&quot;mousemove&quot;, (e) =&gt; {
+canvas.addEventListener(&quot;pointermove&quot;, (e) =&gt; {
     if (!isDrawing)
         return;
 
@@ -1186,7 +1209,7 @@ canvas.addEventListener(&quot;mousemove&quot;, (e) =&gt; {
     currentLine.push([e.offsetX, e.offsetY]);
 });
 
-canvas.addEventListener(&quot;mouseup&quot;, (e) =&gt; {
+canvas.addEventListener(&quot;pointerup&quot;, (e) =&gt; {
     isDrawing = false;
 
     // Save finished stroke
