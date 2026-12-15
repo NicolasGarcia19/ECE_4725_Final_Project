@@ -132,7 +132,8 @@
                   <p class="figtitle">Figure 4. The website</p>
                   <p class="caption">The same whiteboard look carries over to the piTFT in Figure 5.</p>
               </div>
-              <p class="todo">TODO: piTFT side.</p>
+              <p>The piTFT screen is 320&times;240 and uses the same whiteboard look as the website. The graph paper and wood-grain frame are drawn once when the program starts, and the pen colors, mood colors and Mansalva font match the website&rsquo;s. The drawing area is 240&times;160, which is the website&rsquo;s 720&times;480 canvas divided by three. The five pen colors and the eraser run down the right edge, the two pen sizes and Clear are along the top, and Send, Drawing Archive and Quit are along the bottom.</p>
+              <p>The four mood buttons are physical buttons on the piTFT, so the screen only draws a small colored tab for each one to label it. Notifications show up on top of the whiteboard. Moods get a banner at the top, doodles get a popup that covers most of the screen, hugs get a &ldquo;Hug in progress&rdquo; banner, and read receipts show in the bottom corner. Moods, doodles and read receipts are closed with a tap, and the hug banner goes away by itself.</p>
               <div class="figure">
                   <img class="img-rounded" src="pics/pitft_screen.jpg" alt="The piTFT touchscreen showing the same whiteboard layout with Send, Drawing Archive and Quit buttons, pen colors, and a Recipient received Hug read receipt" style="width:100%; max-width:420px; margin-top:20px;">
                   <p class="figtitle">Figure 5. The piTFT screen</p>
@@ -162,7 +163,10 @@
               <p>Our first version of Flask controlled the LEDs directly. That worked until we tried running Flask and the piTFT program at the same time. Both programs wanted the same GPIO pins, and only one of them could have them. This was the trickiest problem we ran into. Our fix was to make the piTFT program the only one that touches the hardware, and to have Flask just pass messages along.</p>
               <p>Flask also runs with its auto-reloader turned off. The reloader starts the program twice, and the second copy would try to open the same listening port (5003) and crash.</p>
               <h4 class="sub">piTFT program</h4>
-              <p class="todo">TODO: main loop, touch handling, LEDs and motor.</p>
+              <p>The piTFT program (<code>piTFT_UI.py</code>) is the only program that touches the hardware. It draws the screen with Pygame, reads the touchscreen through the course&rsquo;s <code>pigame</code> library, and controls the pins with <code>RPi.GPIO</code>. When it starts, it sets up the pins and begins a TCP server thread on port 5001, which is where Flask sends messages. Each line the thread receives is turned into a message and put in a queue for the main loop. A line that isn&rsquo;t JSON is treated as a mood name, which is how Flask sends moods. Messages going back to Flask are sent from a short-lived thread, so the main loop doesn&rsquo;t wait on them.</p>
+              <p>The main loop does the same steps on every pass. It updates the touchscreen, turns the motor off if its timer is up, handles any touches, adds the finger&rsquo;s position to the stroke being drawn, redraws the whole screen and then empties the queue of incoming messages. The screen is drawn in layers, each on top of the last: the background, the doodle in progress, the mood banner, the read receipt, the received doodle, the hug banner and finally the archive. That order is why a hug banner covers a mood banner. The buttons and the force sensor are not checked in the loop. Instead, <code>RPi.GPIO</code> calls a function when a button is pressed or the sensor changes.</p>
+              <p>The touchscreen reports positions mirrored relative to the display, so the program flips each point (<code>320 - x</code>, <code>240 - y</code>) before drawing it, and the touch areas for the buttons are written in the same mirrored positions. A tap is checked against these areas one at a time. A tap inside the canvas starts a stroke, which is saved with its color and pen size when the finger lifts. While a received doodle is open, only its close box responds, so nothing behind it can be pressed.</p>
+              <p>On each pass, if a mood banner is open, the program turns all four LEDs off and then lights the one for the newest mood, so the LED always matches the banner. For hugs, it turns on the motor and saves the time it should stop, instead of waiting. The screen and touchscreen keep working during the hug, and when the time is up the loop turns the motor off and sends a read receipt. The Quit button ends the loop, stops the server thread, turns the motor off and releases the pins.</p>
               <h4 class="sub">Communication between the website and the Pi</h4>
               <p>This was one of the bigger decisions. Since Flask and the piTFT program are separate programs, they can't just share variables, so they need some way to send messages. We looked at MQTT, which is popular for IoT projects, but it needs a separate broker running in the middle. We ended up using plain TCP sockets instead. They're simple, reliable and built into Python, and since both programs run on the same Pi, we didn't need anything heavier.</p>
               <p>Doodles, hugs and read receipts are sent as one line of JSON with a type and a value, such as <code>{"type": "hug", "value": 3.2}</code>. Moods are simpler. Flask sends just the mood's name, like <code>love</code>, and the piTFT program wraps it into the same type-and-value form when it arrives.</p>
@@ -176,7 +180,8 @@
               </div>
 
               <h3>Hardware</h3>
-              <p class="todo">TODO: wiring and why we used the piTFT buttons.</p>
+              <p>The piTFT sits on the Pi, and a ribbon cable brings the GPIO pins to a breadboard, where the other parts are wired (Figure 7). The yellow, red, blue and green LEDs connect to GPIO 5, 6, 13 and 19, each through its own 1 k&Omega; resistor to ground. The force sensor connects from 3.3 V to GPIO 21, with a 47 k&Omega; pull-down resistor to ground, so the pin reads low until someone squeezes. The vibration motor connects from GPIO 26 to ground.</p>
+              <p>For the moods, we used the four buttons that are part of the piTFT, on GPIO 27, 23, 22 and 17. They were already attached to the screen we were using, so they were easy to reach, and we could label them by drawing colored rectangles on the display. The colors match the LEDs: yellow is Hello, red is I love you, blue is I miss you and green is I&rsquo;m proud of you. The buttons use the Pi&rsquo;s internal pull-up resistors, so a press pulls the pin low, and the program reacts to that falling edge.</p>
               <div class="figure">
                   <img src="pics/circuit_diagram.png" alt="Circuit diagram. The yellow, red and blue LEDs connect from GPIO 5, 6 and 13 through 1 kilohm resistors to ground, and the green LED connects the same way from GPIO 19. The force sensor runs from 3.3 volts to GPIO 21, with a 47 kilohm pull-down resistor from GPIO 21 to ground. The vibration motor connects from GPIO 26 to ground. The piTFT touchscreen and its four buttons on GPIO 17, 22, 23 and 27 plug into the 40-pin header through the ribbon cable." style="width:100%; max-width:1000px; margin-top:30px;">
                   <p class="figtitle">Figure 7. Circuit diagram</p>
@@ -191,14 +196,16 @@
               <h3>Features</h3>
               <h4 class="sub">Moods</h4>
               <p><b>On the website,</b> each mood button sends its mood to <code>/led/on</code>. When a mood comes in from the Pi, a banner pops up at the top of the whiteboard and the matching mood button glows in its color, like a little light turning on. Closing the banner sends a read receipt and lights up the next mood in the stack, if there is one.</p>
-              <p class="todo">TODO: Pi side (buttons, LEDs, notification).</p>
+              <p><b>On the Pi,</b> a mood is sent by pressing one of the four buttons on the piTFT. Each press sends the mood to the website as a message like <code>{"type": "mood", "value": "love"}</code>. When a mood comes in from the website, it is added to a list of waiting moods, and a banner with &ldquo;Message Received&rdquo; and the mood pops up at the top of the screen. The LED for the newest mood lights up to match. Tapping the red box on the banner closes it, turns that LED off and sends a read receipt. If other moods are waiting underneath, the next one&rsquo;s banner and LED come up.</p>
               <h4 class="sub">Doodles</h4>
               <p><b>On the website,</b> we save each stroke as a list of points, along with its color and pen size. That way, a doodle can be redrawn at any size. When you press Send, the page shrinks every point by a factor of three to fit the piTFT's 240&times;160 drawing area. We picked three because it divides both sizes evenly (720&times;480 down to 240&times;160), which made the math easy on both ends. The page also converts the colors to RGB and turns eraser strokes into white strokes, then sends everything to <code>/drawing</code>. Doodles from the Pi arrive at piTFT size and get scaled back up by three.</p>
               <p>Both sides keep an archive of the doodles they receive. When a doodle arrives from the Pi, Flask adds it to <code>drawings.jsonl</code>. Since every doodle was already JSON, it made sense to store them one per line, and the archive survives a restart. The website's Drawing Archive reads that file and lets you flip through past doodles. While it's open, the drawing tools are turned off, so you can't accidentally draw on or send an old doodle. The Pi keeps its archive in memory, so it's cleared when the piTFT program quits.</p>
-              <p class="todo">TODO: Pi side (drawing, received doodles, archive).</p>
+              <p><b>On the Pi,</b> you draw with a finger on the 240&times;160 canvas. While your finger is down, the program adds its position to the current stroke, and when you lift it, the stroke is saved along with its color and pen size, just like on the website. There are five pen colors and two pen sizes (2 and 4 pixels). The eraser paints white strokes 10 pixels wide, which is also how the website sends erasing. Clear throws away all the strokes. When you press Send, the program turns each touch point into a canvas position (<code>280 - x</code>, <code>200 - y</code>) and sends the lines, colors and widths. The doodle is already piTFT size, so nothing needs scaling, and Send does nothing if the canvas is empty.</p>
+              <p>When a doodle comes in from the website, it is added to a list and a &ldquo;Drawing Received&rdquo; popup covers most of the screen with the doodle inside it. Closing it moves the doodle into the Pi&rsquo;s archive, sends a read receipt and shows the next waiting doodle, if there is one. The Drawing Archive button opens the archive, newest first, with arrows to flip between doodles and a counter such as 1/3. It only opens if at least one doodle has been saved. While it is open, the button changes to Return, and the doodle you were working on is hidden until you go back.</p>
               <h4 class="sub">Hugs</h4>
               <p><b>On the website,</b> the page times how long you hold the heart and sends that length to <code>/hug</code>. Taps shorter than 0.1 seconds are ignored, so a quick accidental tap doesn't count as a hug. When a hug comes in from the Pi, a &ldquo;Hug in progress&rdquo; banner stays up for as long as the hug lasted, then sends a read receipt on its own. We capped hugs at 10 seconds just so they can't go on forever.</p>
-              <p class="todo">TODO: Pi side (force sensor, motor).</p>
+              <p><b>On the Pi,</b> a hug is sent by squeezing the force sensor. The sensor pin reads low until it is squeezed, so the program watches for the pin to go high and then low again and times the squeeze with <code>time.monotonic()</code>. Squeezes shorter than 0.1 seconds are ignored, the same as on the website, and the pin ignores changes that are closer together than 50 milliseconds. The length of the squeeze is sent to the website, and both sides cap a received hug at 10 seconds.</p>
+              <p>When a hug comes in from the website, the program checks that the length is a number and limits it to between 0.1 and 10 seconds. It then turns on the vibration motor on GPIO 26 and shows the &ldquo;Hug in progress&rdquo; banner. The main loop turns the motor off when the time is up and sends a read receipt on its own, so the rest of the program keeps running during the hug.</p>
               <div class="figure">
                   <img src="pics/hug_both_ways.png" alt="Timeline of a hug sent both ways. In black, the website user holds the heart for 3 seconds, the browser posts /hug to Flask, Flask sends it over TCP port 5001 to the piTFT program, which turns GPIO 26 on to buzz the motor for 3 seconds, then sends a read receipt back over TCP port 5003 that the browser picks up on its next poll. In pink, squeezing the force sensor on GPIO 21 sends a hug over TCP port 5003 to Flask, the browser picks it up and shows Hug in progress, then posts /seen, which Flask forwards over TCP port 5001 so the piTFT shows the read receipt." style="width:100%; max-width:750px; margin-top:30px;">
                   <p class="figtitle">Figure 9. Sending a hug, both ways</p>
@@ -206,7 +213,7 @@
               </div>
               <h4 class="sub">Read receipts</h4>
               <p><b>On the website,</b> when you close a mood or a doodle, or when a hug finishes, the page sends a <code>seen</code> message to <code>/seen</code>, and Flask passes it on to the Pi. When a <code>seen</code> message comes back from the Pi, a small box in the corner says &ldquo;Recipient received&rdquo; along with what they saw.</p>
-              <p class="todo">TODO: Pi side.</p>
+              <p><b>On the Pi,</b> a read receipt is sent when you close a mood banner or a received doodle, and when a hug ends. It carries the name of what was cleared, such as <code>love</code>, <code>drawing</code> or <code>hug</code>. When a receipt arrives from the website, the program checks that it is a name it knows and shows a small &ldquo;Recipient received&rdquo; box in the bottom corner, with what was seen in quotes (Figure 5). Like the other notifications, receipts stack, and tapping the box closes the newest one.</p>
 
       </div>
 
@@ -224,28 +231,30 @@
                   <li><b>Refreshing the page.</b> We made sure messages that were already closed don't pop up again after a reload. This one failed at first, since every reload brought back old messages. We fixed it by remembering closed messages in the browser's local storage.</li>
                   <li><b>Read receipts.</b> We closed moods and doodles and finished hugs, then checked that the receipt showed up on the other side. This worked on the first try.</li>
               </ul>
-              <p class="todo">TODO: piTFT and hardware tests.</p>
+              <h3>piTFT and hardware</h3>
+              <p>We tested the Pi side by running the program and trying each feature to see if it worked. We went through the moods, doodles, hugs and read receipts in both directions, and watched the screen, LEDs and motor to make sure they did the right thing. Everything passed. The main change that came out of testing was the size of the touch areas on the screen. We adjusted them until every button worked well when we tapped it.</p>
       </div>
 
     <hr id='result'>
 
       <div style="text-align:center;">
               <h2>Result</h2>
-              <p class="todo" style="text-align: left;padding: 0px 30px;">TODO: did it work, and did we meet our goals?</p>
+              <p style="text-align: left;padding: 0px 30px;">Our project worked and met every goal we set. Two people can send each other moods, doodles and hugs between a Raspberry Pi touchscreen and a website, and the sender sees a read receipt once each message has been seen. A hug sent from the website makes the Pi buzz for as long as it was held, and a squeeze on the Pi shows up on the website. Messages reach the website within about a second, and the two sides look and feel like a matching pair.</p>
+              <p style="text-align: left;padding: 0px 30px;">We also went past our original goals. The drawing archive and stacked notifications were not part of our first plan, and both ended up working on the website and on the Pi.</p>
       </div>
 
     <hr id='conclusions'>
 
       <div class="design">
               <h2>Conclusions</h2>
-              <p class="todo">TODO: what we learned and what didn't work.</p>
+              <p>Building Linked Devices taught us a few things. Having one program own the hardware is much easier than sharing it. Simple tools were enough, since plain TCP sockets did what we needed without a broker, and checking for messages once a second was fast enough without WebSockets. Testing edge cases also paid off, because many bugs only showed up when we used the system in ways we hadn&rsquo;t planned for.</p>
+              <p>Some things did not work at first. Our first version had Flask controlling the LEDs, which failed once the piTFT program was running too, because both wanted the same GPIO pins. New messages also replaced the last one, and refreshing the website brought back messages that had already been closed. We fixed these by letting only the piTFT program touch the hardware, stacking notifications, and remembering closed messages in the browser.</p>
               <h2>Future Work</h2>
               <ul>
                   <li><b>Different networks.</b> Right now the phone or laptop has to be on the same network as the Pi. We'd like the two sides to work from anywhere, which would mean making the Flask server reachable from outside the local network, for example by hosting it online.</li>
                   <li><b>Instant updates.</b> Replace the once-a-second polling with something like WebSockets, so messages show up on the website the moment they're sent.</li>
                   <li><b>Phone support.</b> We've only tested drawing with a mouse, so next we'd test and polish drawing with a finger on a phone.</li>
               </ul>
-              <p class="todo">TODO: other ideas.</p>
       </div>
 
     <hr>
