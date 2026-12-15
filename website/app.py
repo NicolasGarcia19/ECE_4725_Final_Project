@@ -1,7 +1,5 @@
 # Flask server that passes messages between the website and Pi
 from flask import Flask, render_template, jsonify, request
-from gpiozero import LED
-from gpiozero import OutputDevice
 from pathlib import Path
 import socket
 import threading
@@ -9,22 +7,6 @@ import time
 import json
 
 app = Flask(__name__)
-
-# LED numberings
-#yellow = LED(5)
-#green = LED(19)
-#red = LED(6)
-#blue = LED(13)
-
-# Motor
-# motor = OutputDevice(26)
-
-#mood_leds = {
-#    "hello": yellow,
-#    "love": red,
-#    "miss": blue,
-#    "proud": green
-#}
 
 recieved_messages = []
 next_id = 1 # every message should a get unique increasing id, prevents showing the same message twice
@@ -68,11 +50,6 @@ def home():
 @app.route("/led/on", methods=["POST"])
 def turn_led_on():
     mood = request.get_json().get("mood")
-#    led = mood_leds.get(mood)
-#    if led is None:
-#        return jsonify({"error": "unknown mood"}), 400
-
-#    led.on()
     send_to_pitft(mood)
     add_message("mood", mood, "phone")
 
@@ -155,4 +132,4 @@ if __name__ == "__main__":
     # use_reloader=False: stops Flask from starting the file twice,
     # which would try to open the port 5003 listener twice
     threading.Thread(target = pi_listener, daemon = True).start()
-    app.run(host="0.0.0.0", port=5002, debug=True, use_reloader=False)
+    app.run(host="0.0.0.0", port=5002, use_reloader=False)

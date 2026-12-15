@@ -128,3 +128,13 @@ pre.code {
   max-width: 700px;
   margin: 0 auto 10px;
 }
+
+html {
+  scroll-padding-top: 65px;
+}
+
+.figtitle {
+  text-align: center;
+  font-size: 18px;
+  margin: 10px 0 4px;
+}
