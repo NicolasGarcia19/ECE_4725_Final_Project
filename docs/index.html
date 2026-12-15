@@ -6,10 +6,10 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
-    <meta name="description" content="">
-    <meta name="author" content="">
+    <meta name="description" content="Linked Devices: an ECE 4725 final project by Sumaia Jewena and Nicolas Garcia.">
+    <meta name="author" content="Sumaia Jewena, Nicolas Garcia">
 
-    <title>Starter Template for Bootstrap</title>
+    <title>Linked Devices</title>
 
     <!-- Bootstrap core CSS -->
     <link href="dist/css/bootstrap.min.css" rel="stylesheet">
@@ -19,6 +19,10 @@
 
     <!-- Custom styles for this template -->
     <link href="starter-template.css" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mansalva&family=Patrick+Hand&family=Permanent+Marker&display=swap" rel="stylesheet">
 
     <!-- Just for debugging purposes. Don't actually copy these 2 lines! -->
     <!--[if lt IE 9]><script src="../../assets/js/ie8-responsive-file-warning.js"></script><![endif]-->
@@ -42,17 +46,17 @@
             <span class="icon-bar"></span>
             <span class="icon-bar"></span>
           </button>
-          <a class="navbar-brand" href="#">Project name</a>
+          <a class="navbar-brand" href="#">Linked Devices</a>
         </div>
         <div id="navbar" class="collapse navbar-collapse">
           <ul class="nav navbar-nav">
             <li class="active"><a href="#">Home</a></li>
             <li><a href="#intro">Introduction</a></li>
             <li><a href="#obj">Project Objective</a></li>
-            <li><a href="#design">Design</a></li>
-            <li><a href="#drawings">Drawings</a></li>
+            <li><a href="#design">Design &amp; Drawings</a></li>
             <li><a href="#testing">Testing</a></li>
             <li><a href="#result">Result</a></li>
+            <li><a href="#conclusions">Conclusions</a></li>
           </ul>
         </div><!--/.nav-collapse -->
       </div>
@@ -61,13 +65,13 @@
     <div class="container">
 
       <div class="starter-template">
-        <h1>Awesome ECE5725 Project</h1>
-        <p class="lead">Really Awesome<br>A Project By Jane Doe.</p>
+        <h1>Linked Devices</h1>
+        <p class="lead">ECE 4725 Final Project &middot; December 2026<br>A Project By Sumaia Jewena (saj93) and Nicolas Garcia (npg29)</p>
       </div>
 
       <hr>
-      <div class="center-block">
-          <iframe width="640" height="360" src="https://www.youtube.com/embed?v=et91Gea6CPk" frameborder="0" allowfullscreen></iframe>
+      <div class="center-block video">
+          <iframe width="640" height="360" src="https://www.youtube.com/embed/et91Gea6CPk" title="Demonstration video" allowfullscreen></iframe>
           <h4 style="text-align:center;">Demonstration Video</h4>
       </div>
 
@@ -75,51 +79,149 @@
 
       <div style="text-align:center;">
               <h2>Introduction</h2>
-              <p style="text-align: left;padding: 0px 30px;">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum lorem nulla, consectetur at leo vel, pretium bibendum nisl. Cras blandit quam a enim ultrices, eu convallis enim posuere. Donec eleifend enim sed purus consectetur, vitae cursus lectus varius. Vivamus consectetur felis nec est venenatis posuere. Phasellus vitae aliquet erat. In laoreet lacinia mollis. Quisque iaculis nisl fermentum pharetra lobortis. Donec rhoncus dui sem, ac molestie leo tristique vel. Phasellus in nibh feugiat, fringilla lectus in, elementum magna. Etiam quis dui condimentum, tempus ex in, dapibus est. Cras ut congue augue. Donec ac enim ex. Ut id tristique risus, vel porttitor quam. Sed ultricies enim eu nibh porttitor, vel sodales enim feugiat. Fusce volutpat venenatis magna ac ultrices. Curabitur eget urna ut nulla mattis convallis non eu diam.</p>
+              <p style="text-align: left;padding: 0px 30px;">Being far away from someone you care about is hard, whether that's a partner, a family member or a friend. Texting helps, but it can start to feel a little flat. We wanted to build something more personal, a pair of linked devices that lets any two people send each other small, meaningful gestures, like a quick &ldquo;I miss you,&rdquo; a doodle, or a hug you can actually feel.</p>
+              <p style="text-align: left;padding: 0px 30px;">One person uses a Raspberry Pi 4 with a piTFT touchscreen, LEDs, a force sensor and a vibration motor. The other uses a website on their phone or laptop. Either one can send a mood, a hand-drawn doodle or a hug, and both sides show a read receipt once the other person has seen it. The Pi is the hub of the whole system, since it runs the touchscreen program and also hosts the website. Right now that means the phone or laptop has to be on the same network as the Pi, and connecting across different networks is one of our goals for the future.</p>
       </div>
 
     <hr id='obj'>
 
       <div class="row">
           <div class="col-md-4" style="text-align:center;">
-          <img class="img-rounded" src="pics/1.jpg" alt="Generic placeholder image" width="240" height="240">
+          <img class="img-rounded" src="pics/demo.jpg" alt="The Linked Devices website open on a laptop next to the Raspberry Pi's piTFT touchscreen, showing matching whiteboard layouts" style="width:100%;">
           </div>
           <div class="col-md-8" style="font-size:18px;">
-          <h2>Project Objective:</h2>
-          <ul>
-              <li>some important objectives.some important objectives.some important objectives.some important objectives.</li>
-                <li>some other important objectives.</li>
-            <li>some not-that-important objectives.</li>
-          </ul>
+          <h2>Project Objective</h2>
+          <p>Our goal was to build two linked interfaces, a Raspberry Pi 4 with a touchscreen and a website on a phone or laptop, that let two people send each other moods, doodles and hugs, and see when their message has been read. We also wanted both sides to look and feel like one matching pair.</p>
           </div>
       </div>
 
     <hr id='design'>
 
-      <div style="text-align:center;">
-              <h2>Design</h2>
-              <p style="text-align: left;padding: 0px 30px;">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum lorem nulla, consectetur at leo vel, pretium bibendum nisl. Cras blandit quam a enim ultrices, eu convallis enim posuere. Donec eleifend enim sed purus consectetur, vitae cursus lectus varius. Vivamus consectetur felis nec est venenatis posuere. Phasellus vitae aliquet erat. In laoreet lacinia mollis. Quisque iaculis nisl fermentum pharetra lobortis. Donec rhoncus dui sem, ac molestie leo tristique vel. Phasellus in nibh feugiat, fringilla lectus in, elementum magna. Etiam quis dui condimentum, tempus ex in, dapibus est. Cras ut congue augue. Donec ac enim ex. Ut id tristique risus, vel porttitor quam. Sed ultricies enim eu nibh porttitor, vel sodales enim feugiat. Fusce volutpat venenatis magna ac ultrices. Curabitur eget urna ut nulla mattis convallis non eu diam.</p>
-      </div>
+      <div class="design">
+              <h2>Design &amp; Drawings</h2>
 
-    <hr id='drawings'>
+              <h3>Overview</h3>
+              <p>We started by brainstorming what would actually feel personal to receive. Plain text was out, since that's just texting again. We landed on three kinds of messages, <b>moods</b> for a quick &ldquo;thinking of you,&rdquo; <b>doodles</b> for something more creative, and <b>hugs</b> for something you can physically feel. We also wanted <b>read receipts</b>, so the sender always knows their message got through.</p>
+              <p>Next we had to figure out how the two sides would talk to each other. The website needed a web server, and we went with Flask because it's lightweight and written in Python, just like the rest of our Pi code. So two programs run on the Pi. One is the Flask server, which hosts the website and handles everything the browser sends. The other is the piTFT program, which draws the touchscreen interface and controls the GPIO pins. The browser talks to Flask over HTTP, and Flask and the piTFT program talk to each other over TCP sockets.</p>
+              <div class="figure">
+                  <img src="pics/system_overview.png" alt="System overview. The browser sends HTTP requests to the Flask server on the Raspberry Pi, which forwards them over TCP to the piTFT program that controls the LEDs and motor. Button presses and sensor squeezes travel back over TCP to Flask, and the browser polls for them every second." style="width:100%; max-width:1000px;">
+                  <h4>System Overview</h4>
+              </div>
 
-      <div style="text-align:center;">
-              <h2>Drawings</h2>
-              <p style="text-align: left;padding: 0px 30px;">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum lorem nulla, consectetur at leo vel, pretium bibendum nisl. Cras blandit quam a enim ultrices, eu convallis enim posuere. Donec eleifend enim sed purus consectetur, vitae cursus lectus varius. Vivamus consectetur felis nec est venenatis posuere. Phasellus vitae aliquet erat. In laoreet lacinia mollis. Quisque iaculis nisl fermentum pharetra lobortis. Donec rhoncus dui sem, ac molestie leo tristique vel. Phasellus in nibh feugiat, fringilla lectus in, elementum magna. Etiam quis dui condimentum, tempus ex in, dapibus est. Cras ut congue augue. Donec ac enim ex. Ut id tristique risus, vel porttitor quam. Sed ultricies enim eu nibh porttitor, vel sodales enim feugiat. Fusce volutpat venenatis magna ac ultrices. Curabitur eget urna ut nulla mattis convallis non eu diam.</p>
+              <h3>Software</h3>
+              <h4 class="sub">Website</h4>
+              <p>The website is a single page built with HTML, CSS and JavaScript, and it's designed to look like a whiteboard. There's a 720&times;480 drawing canvas in a wooden frame, a toolbar with Clear, Eraser, five marker colors and two pen sizes, four mood buttons, a Send button, a Drawing Archive button, and a heart you hold down to send a hug. Every button sends a small JSON message to the Flask server using <code>fetch()</code>.</p>
+              <p>To get messages from the Pi, the page checks with Flask once per second (<code>GET /messages?after=&lt;last id&gt;</code>). We considered pushing messages to the browser instantly with something like WebSockets, but polling was much simpler to build and was fast enough for now. Every message has an id that counts up, so the page only ever asks for messages newer than the last one it saw and never shows the same message twice.</p>
+              <p>We also had to decide what happens when several messages pile up. We chose to stack them. Each new mood or doodle goes on top, and closing it reveals the one underneath, so nothing gets lost. Early on, we noticed that refreshing the page brought back messages we had already closed. To fix that, the page now remembers which messages were closed in the browser's local storage and skips them when it reloads.</p>
+              <h4 class="sub">Flask server</h4>
+              <p>The Flask server (<code>app.py</code>) runs on the Pi on port 5002 and listens on all network interfaces, so any phone or laptop on the same network can open the website. It has one route for each action, listed below.</p>
+              <table class="table table-condensed">
+                  <thead><tr><th>Route</th><th>What it does</th></tr></thead>
+                  <tbody>
+                      <tr><td><code>GET /</code></td><td>Serves the website</td></tr>
+                      <tr><td><code>POST /led/on</code></td><td>Sends a mood to the Pi</td></tr>
+                      <tr><td><code>POST /drawing</code></td><td>Sends a doodle to the Pi</td></tr>
+                      <tr><td><code>POST /hug</code></td><td>Sends a hug and how long it lasted</td></tr>
+                      <tr><td><code>POST /seen</code></td><td>Sends a read receipt to the Pi</td></tr>
+                      <tr><td><code>GET /messages</code></td><td>Returns new messages from the Pi</td></tr>
+                      <tr><td><code>GET /archive</code></td><td>Returns saved doodles, newest first</td></tr>
+                  </tbody>
+              </table>
+              <p>For doodles, hugs and read receipts, Flask checks the message before passing it on. It replies with an error if the message is malformed (400) or if the piTFT program can't be reached (502).</p>
+              <p>Our first version of Flask controlled the LEDs directly. That worked until we tried running Flask and the piTFT program at the same time. Both programs wanted the same GPIO pins, and only one of them could have them. This was the trickiest problem we ran into. Our fix was to make the piTFT program the only one that touches the hardware, and to have Flask just pass messages along. Flask also runs with its auto-reloader turned off, because the reloader starts the program twice, which would try to grab the pins twice.</p>
+              <h4 class="sub">piTFT program</h4>
+              <p class="todo">TODO. How the piTFT program works, including the touchscreen interface, the main loop, touch handling, and how it drives the LEDs and motor.</p>
+              <h4 class="sub">Communication between the website and the Pi</h4>
+              <p>This was one of the bigger decisions. Since Flask and the piTFT program are separate programs, they can't just share variables, so they need some way to send messages. We looked at MQTT, which is popular for IoT projects, but it needs a separate broker running in the middle. We ended up using plain TCP sockets instead. They're simple, reliable and built into Python, and because TCP works across any network, it keeps the door open for putting the two sides on different Wi-Fi networks in the future.</p>
+              <p>Every message is one line of JSON with a type and a value, such as <code>{"type": "hug", "value": 3.2}</code>. The very first test just sent a hard-coded &ldquo;Hello&rdquo; to check that the connection worked at all, and that test is how we caught a typo in the Pi's address (<code>127.0.01</code> instead of <code>127.0.0.1</code>). We also originally ran Flask on port 5001, which is the same port the piTFT program listens on, so we moved Flask to 5002.</p>
+              <p><b>From the website to the Pi.</b> When the browser sends an action, Flask opens a connection to the piTFT program on port 5001, sends the message and closes the connection. For doodles, hugs and read receipts, Flask also tells the browser whether the message made it.</p>
+              <p><b>From the Pi to the website.</b> Flask runs a second thread that listens on port 5003. When the piTFT program sends something, this listener repackages it into a record with an id, its type and value, who sent it, and a timestamp, and adds it to a shared message list. Since the listener and the web routes both use this list, a lock makes sure only one of them touches it at a time. The browser then picks up the new record on its next check.</p>
+              <div class="figure">
+                  <img src="pics/inside_the_pi.png" alt="Inside the Raspberry Pi. Flask's web routes forward messages over TCP port 5001 to the piTFT program's TCP server thread, which puts them in a queue for the main loop that drives the screen, LEDs and motor. Input handlers send button and sensor events over TCP port 5003 to Flask's listener thread, which adds them to a lock-protected message list that the web routes read when the browser polls." style="width:100%; max-width:1000px; margin-top:30px;">
+                  <h4>Inside the Raspberry Pi</h4>
+              </div>
+
+              <h3>Hardware</h3>
+              <p class="todo">TODO. How the hardware is wired and why, covering the LEDs and resistors, the force sensor and pull-down resistor, the vibration motor, and the piTFT buttons. Include the decision to measure hugs by length because there was no ADC to read the force sensor's pressure, and using the piTFT's buttons plus LEDs to make the most of the parts we had.</p>
+              <div class="figure">
+                  <img src="pics/circuit_diagram.png" alt="Circuit diagram. The yellow, red and blue LEDs connect from GPIO 5, 6 and 13 through 1 kilohm resistors to ground, and the green LED connects the same way from GPIO 19. The force sensor runs from 3.3 volts to GPIO 21, with a 47 kilohm pull-down resistor from GPIO 21 to ground. The vibration motor connects from GPIO 26 to ground. The piTFT touchscreen and its four buttons on GPIO 17, 22, 23 and 27 plug into the 40-pin header through the ribbon cable." style="width:100%; max-width:1000px; margin-top:30px;">
+                  <h4>Circuit Diagram</h4>
+              </div>
+              <div class="figure">
+                  <img class="img-rounded" src="pics/hardware_setup.jpg" alt="Top view of the hardware, showing the Raspberry Pi with the piTFT touchscreen in a red case, connected by a ribbon cable to a breadboard with four LEDs and resistors, the force sensor, and the vibration motor" style="width:100%; max-width:600px; margin-top:30px;">
+                  <h4>Hardware Setup</h4>
+              </div>
+
+              <h3>Features</h3>
+              <h4 class="sub">Moods</h4>
+              <p><b>On the website,</b> each mood button sends its mood to <code>/led/on</code>. When a mood comes in from the Pi, a banner pops up at the top of the whiteboard and the matching mood button glows in its color, like a little light turning on. Closing the banner sends a read receipt and lights up the next mood in the stack, if there is one.</p>
+              <p class="todo">TODO. Pi side of moods, with the four piTFT buttons, the LEDs, and the notification on the touchscreen.</p>
+              <h4 class="sub">Doodles</h4>
+              <p><b>On the website,</b> we save each stroke as a list of points, along with its color and pen size. That way, a doodle can be redrawn at any size. When you press Send, the page shrinks every point by a factor of three to fit the piTFT's 240&times;160 drawing area. We picked three because it divides both sizes evenly (720&times;480 down to 240&times;160), which made the math easy on both ends. The page also converts the colors to RGB and turns eraser strokes into white strokes, then sends everything to <code>/drawing</code>. Doodles from the Pi arrive at piTFT size and get scaled back up by three.</p>
+              <p>Each side keeps an archive of the doodles it receives. Since every doodle was already JSON, it made sense to save them to a file, with one doodle per line (<code>drawings.jsonl</code>). The website's Drawing Archive reads that file and lets you flip through past doodles. While the archive is open, the drawing tools are turned off, so you can't accidentally draw on or send an old doodle.</p>
+              <p class="todo">TODO. Pi side of doodles, including drawing on the touchscreen, showing received doodles, and the Pi's own archive.</p>
+              <h4 class="sub">Hugs</h4>
+              <p><b>On the website,</b> the page times how long you hold the heart and sends that length to <code>/hug</code>. Taps shorter than 0.1 seconds are ignored, so a quick accidental tap doesn't count as a hug. When a hug comes in from the Pi, a &ldquo;Hug in progress&rdquo; banner stays up for as long as the hug lasted, then sends a read receipt on its own. We capped hugs at 10 seconds just so they can't go on forever.</p>
+              <p class="todo">TODO. Pi side of hugs, including timing a squeeze on the force sensor and running the vibration motor.</p>
+              <div class="figure">
+                  <img src="pics/hug_both_ways.png" alt="Timeline of a hug sent both ways. In black, the website user holds the heart for 3 seconds, the browser posts /hug to Flask, Flask sends it over TCP port 5001 to the piTFT program, which turns GPIO 26 on to buzz the motor for 3 seconds, then sends a read receipt back over TCP port 5003 that the browser picks up on its next poll. In pink, squeezing the force sensor on GPIO 21 sends a hug over TCP port 5003 to Flask, the browser picks it up and shows Hug in progress, then posts /seen, which Flask forwards over TCP port 5001 so the piTFT shows the read receipt." style="width:100%; max-width:750px; margin-top:30px;">
+                  <h4>Sending a Hug, Both Ways</h4>
+              </div>
+              <h4 class="sub">Read receipts</h4>
+              <p><b>On the website,</b> when you close a mood or a doodle, or when a hug finishes, the page sends a <code>seen</code> message to <code>/seen</code>, and Flask passes it on to the Pi. When a <code>seen</code> message comes back from the Pi, a small box in the corner says &ldquo;Recipient received&rdquo; along with what they saw.</p>
+              <p class="todo">TODO. Pi side of read receipts.</p>
+
+              <h3>Interface design</h3>
+              <p>From the start, we wanted the two screens to feel like halves of the same object rather than two random apps. We brainstormed a few looks and settled on a whiteboard, since it fits the idea of leaving little notes and drawings for someone.</p>
+              <p><b>On the website,</b> the page is a whiteboard on graph paper, with a wood-grain frame, a marker tray under the canvas, handwritten lettering in the Mansalva font, and a soft pastel color for each mood. When you hover over the canvas, the cursor turns into a pencil, and it flips around to the eraser end when the eraser is on.</p>
+              <p class="todo">TODO. piTFT side of the interface design, matching the website's look on a 320&times;240 screen.</p>
       </div>
 
     <hr id='testing'>
 
-      <div style="text-align:center;">
+      <div class="design">
               <h2>Testing</h2>
-              <p style="text-align: left;padding: 0px 30px;">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum lorem nulla, consectetur at leo vel, pretium bibendum nisl. Cras blandit quam a enim ultrices, eu convallis enim posuere. Donec eleifend enim sed purus consectetur, vitae cursus lectus varius. Vivamus consectetur felis nec est venenatis posuere. Phasellus vitae aliquet erat. In laoreet lacinia mollis. Quisque iaculis nisl fermentum pharetra lobortis. Donec rhoncus dui sem, ac molestie leo tristique vel. Phasellus in nibh feugiat, fringilla lectus in, elementum magna. Etiam quis dui condimentum, tempus ex in, dapibus est. Cras ut congue augue. Donec ac enim ex. Ut id tristique risus, vel porttitor quam. Sed ultricies enim eu nibh porttitor, vel sodales enim feugiat. Fusce volutpat venenatis magna ac ultrices. Curabitur eget urna ut nulla mattis convallis non eu diam.</p>
+              <p>We tested every feature as we built it, and then went looking for edge cases. Most of the bugs we found were small details that only showed up when we used the system in ways we hadn't planned for.</p>
+              <h4 class="sub">Website and Flask server</h4>
+              <p>While building the connection, we tested one step at a time. We sent a message from the browser, then watched Flask's terminal output and the piTFT to make sure it arrived. After that, we tested each feature in both directions. Here are some of the edge cases we checked.</p>
+              <ul>
+                  <li><b>Stacked notifications.</b> We sent several moods or doodles before closing the first one, then made sure they came up in the right order as each one is closed.</li>
+                  <li><b>Rapid-fire messages.</b> We sent lots of messages one after another without clearing any notifications, to make sure none got dropped or shown twice.</li>
+                  <li><b>Drawing archive.</b> We opened the archive and made sure you can't draw on it, send from it, or accidentally save over a past doodle.</li>
+                  <li><b>Refreshing the page.</b> We made sure messages that were already closed don't pop up again after a reload.</li>
+                  <li><b>Read receipts.</b> We closed moods and doodles and finished hugs, then checked that the receipt shows up on the other side.</li>
+              </ul>
+              <p class="todo">TODO. Testing on the piTFT and hardware side.</p>
       </div>
 
     <hr id='result'>
 
       <div style="text-align:center;">
               <h2>Result</h2>
-              <p style="text-align: left;padding: 0px 30px;">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum lorem nulla, consectetur at leo vel, pretium bibendum nisl. Cras blandit quam a enim ultrices, eu convallis enim posuere. Donec eleifend enim sed purus consectetur, vitae cursus lectus varius. Vivamus consectetur felis nec est venenatis posuere. Phasellus vitae aliquet erat. In laoreet lacinia mollis. Quisque iaculis nisl fermentum pharetra lobortis. Donec rhoncus dui sem, ac molestie leo tristique vel. Phasellus in nibh feugiat, fringilla lectus in, elementum magna. Etiam quis dui condimentum, tempus ex in, dapibus est. Cras ut congue augue. Donec ac enim ex. Ut id tristique risus, vel porttitor quam. Sed ultricies enim eu nibh porttitor, vel sodales enim feugiat. Fusce volutpat venenatis magna ac ultrices. Curabitur eget urna ut nulla mattis convallis non eu diam.</p>
+              <p class="todo" style="text-align: left;padding: 0px 30px;">TODO. Did everything work as planned, and did we meet our goals?</p>
+              <div class="row" style="margin-top:30px;">
+                  <div class="col-md-8">
+                      <img class="img-rounded" src="pics/website_screen.jpg" alt="The Linked Devices website, a wooden-framed whiteboard with pen colors and sizes on the left, Hello, I love you, I miss you and I'm proud of you mood buttons on the right, a Send button, a Drawing Archive button, and a heart to hold for a hug" style="width:100%;">
+                      <h4>Website</h4>
+                  </div>
+                  <div class="col-md-4">
+                      <img class="img-rounded" src="pics/pitft_screen.jpg" alt="The piTFT touchscreen showing the same whiteboard layout with Send, Drawing Archive and Quit buttons, pen colors, and a Recipient received Hug read receipt" style="width:100%;">
+                      <h4>piTFT screen</h4>
+                  </div>
+              </div>
+      </div>
+
+    <hr id='conclusions'>
+
+      <div class="design">
+              <h2>Conclusions</h2>
+              <p class="todo">TODO. What we learned, how the final system turned out, and what definitely didn't work.</p>
+              <h2>Future Work</h2>
+              <ul>
+                  <li><b>Different networks.</b> Right now the phone or laptop has to be on the same network as the Pi. We'd like the two sides to work from anywhere, which is part of why we picked TCP.</li>
+                  <li><b>Instant updates.</b> Replace the once-a-second polling with something like WebSockets, so messages show up on the website the moment they're sent.</li>
+              </ul>
+              <p class="todo">TODO. Any other future work ideas.</p>
       </div>
 
     <hr>
@@ -127,56 +229,1863 @@
     <div class="row" style="text-align:center;">
           <h2>Work Distribution</h2>
           <div style="text-align:center;">
-              <img class="img-rounded" src="pics/group.jpg" alt="Generic placeholder image" style="width:80%;">
+              <img class="img-rounded" src="pics/team.jpg" alt="Project team photo with the finished Linked Devices setup on the lab bench" style="width:80%;">
               <h4>Project group picture</h4>
           </div>
           <div class="col-md-6" style="font-size:16px">
-              <img class="img-rounded" src="pics/a.png" alt="Generic placeholder image" width="240" height="240">
-              <h3>Rick</h3>
-              <p class="lead">netid@cornell.edu</p>
-              <p>Designed the overall software architecture (Just being himself).
+              <img class="img-rounded" src="pics/sumaia.jpg" alt="Sumaia Jewena" width="240" height="240">
+              <h3>Sumaia Jewena</h3>
+              <p class="lead">saj93@cornell.edu</p>
+              <p>Built the website and the Flask server.
           </div>
           <div class="col-md-6" style="font-size:16px">
-              <img class="img-rounded" src="pics/b.png" alt="Generic placeholder image" width="240" height="240">
-              <h3>Morty</h3>
-              <p class="lead">netid@cornell.edu</p>
-              <p>Tested the overall system.
+              <img class="img-rounded" src="pics/b.png" alt="Placeholder image" width="240" height="240">
+              <h3>Nicolas Garcia</h3>
+              <p class="lead">npg29@cornell.edu</p>
+              <p>
           </div>
       </div>
 
     <hr>
       <div style="font-size:18px">
           <h2>Parts List</h2>
+          <p>The Raspberry Pi 4 and the piTFT touchscreen came with the lab kit, so they don't count toward the budget. Everything else was provided in the lab except the force sensor.</p>
           <ul>
-              <li>Raspberry Pi $35.00</li>
-              <li>Raspberry Pi Camera V2 $25.00</li>
-              <a href="https://www.adafruit.com/product/1463"><li>NeoPixel Ring - $9.95</li></a>
-              <li>LEDs, Resistors and Wires - Provided in lab</li>
+              <li><a href="https://www.adafruit.com/product/166">Round force-sensitive resistor (Adafruit 166)</a> $3.95</li>
+              <li>Vibration motor, provided in lab</li>
+              <li>LEDs (yellow, red, blue and green), provided in lab</li>
+              <li>Resistors (four 1 k&Omega; and one 47 k&Omega;), provided in lab</li>
+              <li>Breadboard, ribbon cable, breakout board and jumper wires, provided in lab</li>
           </ul>
-          <h3>Total: $69.95</h3>
+          <h3>Total $3.95</h3>
       </div>
       <hr>
       <div style="font-size:18px">
           <h2>References</h2>
-          <a href="https://picamera.readthedocs.io/">PiCamera Document</a><br>
-          <a href="http://www.micropik.com/PDF/SG90Servo.pdf">Tower Pro Servo Datasheet</a><br>
-          <a href="http://getbootstrap.com/">Bootstrap</a><br>
-          <a href="http://abyz.co.uk/rpi/pigpio/">Pigpio Library</a><br>
-          <a href="https://sourceforge.net/p/raspberry-gpio-python/wiki/Home/">R-Pi GPIO Document</a><br>
-
+          <ul>
+              <li><code>pigame.py</code> and <code>pitft_touchscreen.py</code>, provided by the ECE 4725 course staff</li>
+              <li><a href="https://flask.palletsprojects.com/">Flask</a>, <a href="https://sourceforge.net/p/raspberry-gpio-python/wiki/Home/">RPi.GPIO</a>, <a href="https://www.pygame.org/docs/">Pygame</a> and <a href="https://docs.python.org/3/library/socket.html">Python sockets</a> documentation</li>
+              <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API">MDN Canvas API</a> and <a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API">Fetch API</a></li>
+              <li><a href="https://learn.adafruit.com/adafruit-pitft-28-inch-resistive-touchscreen-display-raspberry-pi">Adafruit PiTFT guide</a> and <a href="https://learn.adafruit.com/force-sensitive-resistor-fsr">FSR guide</a></li>
+              <li><a href="https://www.kicad.org/">KiCad</a> and <a href="https://www.drawio.com/">draw.io</a> for the diagrams</li>
+          </ul>
       </div>
 
     <hr>
 
-      <div class="row">
+      <div class="design">
               <h2>Code Appendix</h2>
-              <pre><code>
-// Hello World.c
-int main(){
-  printf("Hello World.\n");
+              <p>Below is the layout of our project folder, followed by the full code for every file we wrote. The files <code>pigame.py</code> and <code>pitft_touchscreen.py</code> were provided by the course, so they are not included here.</p>
+              <p>The full project is also on GitHub at <a href="https://github.com/NicolasGarcia19/ECE_4725_Final_Project">github.com/NicolasGarcia19/ECE_4725_Final_Project</a>.</p>
+              <pre class="code">ECE_4725_Final_Project/
+├── piTFT_UI.py               the piTFT program (touchscreen, LEDs, force sensor, motor)
+├── pigame.py                 provided by the course
+├── pitft_touchscreen.py      provided by the course
+├── fonts/
+│   └── Mansalva-Regular.ttf  handwritten font used on the piTFT
+└── website/
+    ├── app.py                the Flask server
+    ├── requirements.txt      Python packages for the server
+    ├── drawings.jsonl        saved doodles, one per line
+    ├── templates/
+    │   └── index.html        the website&#x27;s page
+    └── static/
+        ├── css/style.css     the whiteboard look
+        ├── js/script.js      drawing, sending and receiving messages
+        └── fonts/Mansalva-Regular.ttf</pre>
+              <h3 class="code-title">The piTFT program <small>piTFT_UI.py</small></h3>
+              <pre class="code"><code># Touchscreen interface and hardware control for the piTFT side
+import pygame,pigame
+from pygame.locals import *
+import os
+from time import sleep
+import time
+import RPi.GPIO as GPIO
+import socket 
+import threading
+import queue
+import json
+
+
+
+GPIO.setmode(GPIO.BCM)
+
+archived = False
+
+#TCP 
+HOST = &quot;127.0.0.1&quot;
+PORT =  5001
+message_queue = queue.Queue()
+shutdown_event = threading.Event()
+
+WEB_HOST = &quot;127.0.0.1&quot;
+WEB_PORT = 5003
+
+#Colors
+WHITE = (255,255,255)
+BLACK = (42,42,46)         #website&#x27;s soft black
+RED = (255,0,0)
+GREEN = (0,255,0)
+BLUE = (0,0,255)
+YELLOW = (255,255,0)
+PURPLE = (128,0,128)
+ERASER = (227,163,177)
+#Pen colors, same as the website&#x27;s
+PEN_RED = (201,96,90)
+PEN_BLUE = (74,120,181)
+PEN_GREEN = (90,154,106)
+PEN_PURPLE = (138,107,176)
+#Mood colors, same as the website&#x27;s mood buttons
+MOOD_HELLO = (247,224,138)
+MOOD_LOVE = (232,160,160)
+MOOD_MISS = (169,198,232)
+MOOD_PROUD = (168,213,176)
+#Page background and whiteboard frame, same as the website&#x27;s
+PAGE = (245,244,242)
+GRID = (228,227,225)
+WOOD = (196,154,108)
+WOOD_DARK = (183,142,98)
+WOOD_LIGHT = (202,162,117)
+CANVAS = pygame.Rect(40,40,240,160)
+
+#touchscreen setup
+os.putenv(&#x27;SDL_MOUSEDRV&#x27;,&#x27;dummy&#x27;)
+os.putenv(&#x27;SDL_MOUSEDEV&#x27;,&#x27;/dev/null&#x27;)
+os.putenv(&#x27;DISPLAY&#x27;, &#x27;&#x27;)
+
+#TCP Thread
+def tcp_server():
+    server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    
+    server.bind((HOST, PORT))
+    server.listen(5)
+    server.settimeout(1.0)
+    
+    print(&quot;TCP server listening...&quot;)
+    
+
+    with server:
+        while not shutdown_event.is_set():
+            try:
+                conn, addr = server.accept()
+            except socket.timeout:
+                continue
+            
+            with conn:
+                conn.settimeout(1.0)
+                
+                with conn.makefile(&#x27;r&#x27;, encoding=&#x27;utf-8&#x27;) as file:
+                    message = file.readline().strip()
+
+                    if message:
+                        print(&quot;Recieved:&quot;, message[:80])
+                        try:
+                            data = json.loads(message)
+                            if not isinstance(data, dict):
+                                raise ValueError
+                        except ValueError:
+                            data = {&quot;type&quot;:&quot;mood&quot;, &quot;value&quot;:message}
+                        message_queue.put(data)
+
+server_thread = threading.Thread(target=tcp_server, daemon=True)
+server_thread.start()
+
+def send_to_website(payload):
+    def worker():
+        try:
+            with socket.create_connection((WEB_HOST, WEB_PORT), timeout=2) as c:
+                c.sendall((json.dumps(payload) + &quot;\n&quot;).encode(&quot;utf-8&quot;))
+            print(&quot;Sent to website:&quot;, payload[&quot;type&quot;])
+        except OSError as e:
+            print(&quot;TCP error sending to website:&quot;, e)
+    threading.Thread(target=worker, daemon=True).start()
+
+#Read receipts: tells the website what was just cleared here
+MOOD_KEYS = {&quot;Hello&quot;: &quot;hello&quot;, &quot;I love you&quot;: &quot;love&quot;, &quot;I miss you&quot;: &quot;miss&quot;, &quot;I&#x27;m proud of you&quot;: &quot;proud&quot;}
+SEEN_TEXT = {key: text for text, key in MOOD_KEYS.items()}
+SEEN_TEXT[&quot;drawing&quot;] = &quot;Drawing&quot;
+SEEN_TEXT[&quot;hug&quot;] = &quot;Hug&quot;
+
+def send_seen(key):
+    send_to_website({&quot;type&quot;: &quot;seen&quot;, &quot;value&quot;: key})
+
+#Helper functions
+#Graph paper and wooden frame, only drawn once since they never change
+def make_page():
+    page = pygame.Surface((320,240))
+    page.fill(PAGE)
+    for x in range(0, 320, 28):
+        pygame.draw.line(page, GRID, (x,0), (x,239))
+    for y in range(0, 240, 28):
+        pygame.draw.line(page, GRID, (0,y), (319,y))
+    frame = CANVAS.inflate(14,14)
+    pygame.draw.rect(page, WOOD, frame)
+    for y in range(frame.top, frame.bottom, 12):    #wood grain
+        pygame.draw.line(page, WOOD_DARK, (frame.left,y), (frame.right-1,y), 2)
+        if y + 7 &lt; frame.bottom:
+            pygame.draw.line(page, WOOD_LIGHT, (frame.left,y+7), (frame.right-1,y+7))
+    pygame.draw.rect(page, BLACK, frame, 2)
+    pygame.draw.rect(page, BLACK, CANVAS.inflate(4,4))
+    pygame.draw.rect(page, WHITE, CANVAS)
+    return page.convert()
+
+def basic_background():
+    lcd.blit(page, (0,0))
+    #Mood buttons
+    for color, y in ((MOOD_HELLO,0), (MOOD_LOVE,65), (MOOD_MISS,128), (MOOD_PROUD,190)):
+        pygame.draw.rect(lcd, color, (0,y,8,25))
+        pygame.draw.rect(lcd, BLACK, (0,y,8,25), 1)
+    #Boxes
+    for box in ((290,210,30,30), (130,210,60,20), (130,10,60,20), (193,209,95,25)):
+        pygame.draw.rect(lcd, WHITE, box)
+        pygame.draw.rect(lcd, BLACK, box, 2)
+    if archived:
+        for box in ((40,110,20,20), (260,110,20,20)):
+            pygame.draw.rect(lcd, WHITE, box)
+            pygame.draw.rect(lcd, BLACK, box, 2)
+    #Color select
+    for color, y in ((BLACK,25), (PEN_RED,55), (PEN_BLUE,85), (PEN_GREEN,115), (PEN_PURPLE,145)):
+        pygame.draw.circle(lcd, color, (304, y), 11, 0)
+        pygame.draw.circle(lcd, BLACK, (304, y), 11, 2)
+    pygame.draw.circle(lcd, ERASER, (304, 185), 15, 0)
+    pygame.draw.circle(lcd, BLACK, (304, 185), 15, 1)
+    #Width select
+    pygame.draw.circle(lcd, WHITE, (240, 15), 11, 0)
+    pygame.draw.circle(lcd, BLACK, (240, 15), 11, 2)
+    pygame.draw.circle(lcd, BLACK, (240, 15), 2, 0)
+    pygame.draw.circle(lcd, WHITE, (270, 15), 11, 0)
+    pygame.draw.circle(lcd, BLACK, (270, 15), 11, 2)
+    pygame.draw.circle(lcd, BLACK, (270, 15), 5, 0)
+    #Text
+    text_surface = eraser_text.render(&#x27;Eraser&#x27;, True, BLACK)
+    text_rect = text_surface.get_rect(center = (304, 185))
+    lcd.blit(text_surface, text_rect)
+    text_surface = font_text.render(&#x27;Quit&#x27;, True, BLACK)
+    text_rect = text_surface.get_rect(center = (305, 225))
+    lcd.blit(text_surface, text_rect)
+    text_surface = font_text.render(&#x27;Send&#x27;, True, BLACK)
+    text_rect = text_surface.get_rect(center = (160, 220))
+    lcd.blit(text_surface, text_rect)
+    if not archived:
+        text_surface = font_text.render(&#x27;Drawing Archive&#x27;, True, BLACK)
+        text_rect = text_surface.get_rect(center = (240, 222))
+        lcd.blit(text_surface, text_rect)
+        text_surface = font_text.render(&#x27;Clear&#x27;, True, BLACK)
+        text_rect = text_surface.get_rect(center = (160, 20))
+        lcd.blit(text_surface, text_rect)
+    if archived:
+        text_surface = font_text.render(&#x27;Return&#x27;, True, BLACK)
+        text_rect = text_surface.get_rect(center = (240, 222))
+        lcd.blit(text_surface, text_rect)
+        text_surface = font_text.render(&#x27;Archive&#x27;, True, BLACK)
+        text_rect = text_surface.get_rect(center = (160, 20))
+        lcd.blit(text_surface, text_rect)
+
+        text_surface = font_text.render(&#x27;\u2190&#x27;, True, BLACK)
+        text_rect = text_surface.get_rect(center = (50,120))
+        lcd.blit(text_surface, text_rect)
+        text_surface = font_text.render(&#x27;\u2192&#x27;, True, BLACK)
+        text_rect = text_surface.get_rect(center = (270, 120))
+        lcd.blit(text_surface, text_rect)
+
+        
+        number_message = f&quot;{printed_index}/{len(archived_drawings)}&quot;
+        text_surface = font_text.render(number_message, True, BLACK)
+        text_rect = text_surface.get_rect(center = (50, 15))
+        lcd.blit(text_surface, text_rect)
+
+def selected_color_highlight(color, width):
+    if color == BLACK: y_val = 25
+    elif color == PEN_RED: y_val = 55
+    elif color == PEN_BLUE: y_val = 85
+    elif color == PEN_GREEN: y_val = 115
+    elif color == PEN_PURPLE: y_val = 145
+    elif color == WHITE:
+        y_val = 185
+        pygame.draw.circle(lcd, BLACK, (304, y_val), 16, 3)
+        return
+    pygame.draw.circle(lcd, BLACK, (304, y_val), 14, 4)
+    if width == 2:
+        pygame.draw.circle(lcd, BLACK, (240, 15), 13, 2)
+    elif width == 4:
+        pygame.draw.circle(lcd, BLACK, (270,15), 13, 2)
+
+def notification(message):
+    pygame.draw.rect(lcd, WHITE, (10,10,300,50),0)
+    pygame.draw.rect(lcd, RED, (285,10,25,25),0)
+    pygame.draw.line(lcd, BLACK, (290, 15), (305, 30), 2)
+    pygame.draw.line(lcd, BLACK, (305, 15), (290, 30), 2)
+    pygame.draw.rect(lcd, BLACK, (10,10,300,50), 3)
+    notif_message = f&quot;Message Received: {message}&quot;
+    text_surface = banner_text.render(notif_message, True, BLACK)
+    text_rect = text_surface.get_rect(center = (160, 35))
+    lcd.blit(text_surface, text_rect)
+
+#read receipt in the bottom left corner, tap it to close
+def receipt_box(message):
+    pygame.draw.rect(lcd, WHITE, (10,209,115,31), 0)
+    pygame.draw.rect(lcd, BLACK, (10,209,115,31), 2)
+    for text, y in ((&quot;Recipient received&quot;, 217), (f&#x27;&quot;{message}&quot;&#x27;, 230)):
+        text_surface = font_text.render(text, True, BLACK)
+        lcd.blit(text_surface, text_surface.get_rect(center = (67, y)))
+
+def hug_banner():
+    pygame.draw.rect(lcd, WHITE, (10,10,300,50),0)
+    pygame.draw.rect(lcd, BLACK, (10,10,300,50),3)
+    text_surface = banner_text.render(&quot;Hug in progress&quot;, True, BLACK)
+    text_rect = text_surface.get_rect(center = (152, 35))
+    lcd.blit(text_surface, text_rect)
+    heart = heart_text.render(&quot;\u2665&quot;, True, BLACK)
+    lcd.blit(heart, heart.get_rect(midleft = (text_rect.right + 5, 35)))
+
+def drawing_popup(d):
+    pygame.draw.rect(lcd, WHITE, (10,10,300,220), 0)
+    pygame.draw.rect(lcd, RED, (285,10,25,25),0)
+    pygame.draw.line(lcd, BLACK, (290, 15), (305, 30), 2)
+    pygame.draw.line(lcd, BLACK, (305, 15), (290, 30), 2)
+    pygame.draw.rect(lcd, BLACK, (10,10,300,220), 3)
+
+    text_surface = banner_text.render(&#x27;Drawing Received&#x27;, True, BLACK)
+    lcd.blit(text_surface, text_surface.get_rect(center = (150,30)))
+
+    CX, CY = 40,50
+    canvas = pygame.Rect(CX, CY, 240, 160)
+    pygame.draw.rect(lcd, BLACK, canvas, 1)
+    lcd.set_clip(canvas)
+    for line, color, width in zip(d[&quot;lines&quot;], d[&quot;colors&quot;], d[&quot;widths&quot;]):
+        pts = [(CX + int(p[0]), CY + int(p[1])) for p in line]
+        color = tuple(int(c) for c in color)
+        width = max(1, int(width))
+        if len(pts) == 1:
+            pygame.draw.circle(lcd, color, pts[0], max(1, width // 2))
+        for i in range(1, len(pts)):
+            pygame.draw.line(lcd, color, pts[i-1], pts[i], width)
+    lcd.set_clip(None)
+
+def archived_drawing(d):
+    for line, color, width in zip(d[&quot;lines&quot;], d[&quot;colors&quot;], d[&quot;widths&quot;]):
+        pts = [(40 + int(p[0]), 40 + int(p[1])) for p in line]
+        color = tuple(int(c) for c in color)
+        width = max(1, int(width))
+        if len(pts) == 1:
+            pygame.draw.circle(lcd, color, pts[0], max(1, width // 2))
+        for i in range(1, len(pts)):
+            pygame.draw.line(lcd, color, pts[i-1], pts[i], width)
+    lcd.set_clip(None)
+
+current_color = BLACK
+current_width = 2
+current_line = []
+drawing_lines = []
+drawing_color = []
+drawing_width = []
+old_notifications = []
+old_drawings = []
+old_receipts = []
+archived_drawings = []
+archived_index = 0
+
+hug_start = None
+
+def current_drawing():
+    lcd.set_clip(CANVAS) #keeps wide strokes off the frame
+    for index, line in enumerate(drawing_lines):
+        for i in range(1, len(line)):
+            pygame.draw.line(lcd, drawing_color[index], (320-line[i-1][0], 240-line[i-1][1]), (320-line[i][0], 240-line[i][1]),drawing_width[index])
+    for i in range(1, len(current_line)):
+        pygame.draw.line(lcd, current_color, (320-current_line[i-1][0], 240-current_line[i-1][1]),(320-current_line[i][0], 240-current_line[i][1]),current_width)
+    lcd.set_clip(None)
+
+#pygame setup
+pygame.init()
+pitft = pigame.PiTft()
+lcd = pygame.display.set_mode((320,240))
+page = make_page()
+#same font as the website
+FONT_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), &quot;fonts&quot;, &quot;Mansalva-Regular.ttf&quot;)
+font_text = pygame.font.Font(FONT_FILE, 13)
+eraser_text = pygame.font.Font(FONT_FILE, 9)
+banner_text = pygame.font.Font(FONT_FILE, 15)
+heart_text = pygame.font.Font(None, 20) #Mansalva has no heart symbol
+basic_background()
+selected_color_highlight(current_color, current_width)
+pygame.display.update()
+
+#GPIO setup
+GPIO.setup(17, GPIO.IN, pull_up_down=GPIO.PUD_UP)
+GPIO.setup(22, GPIO.IN, pull_up_down=GPIO.PUD_UP)
+GPIO.setup(23, GPIO.IN, pull_up_down=GPIO.PUD_UP)
+GPIO.setup(27, GPIO.IN, pull_up_down=GPIO.PUD_UP)
+GPIO.setup(5, GPIO.OUT, initial = GPIO.LOW)
+GPIO.setup(6, GPIO.OUT, initial = GPIO.LOW)
+GPIO.setup(13, GPIO.OUT, initial = GPIO.LOW) 
+GPIO.setup(19, GPIO.OUT, initial = GPIO.LOW)
+GPIO.setup(21, GPIO.IN, pull_up_down = GPIO.PUD_DOWN) #FSR: reads low until squeezed
+GPIO.setup(26, GPIO.OUT, initial = GPIO.LOW)
+
+def red_mood(channel):
+    send_to_website({&quot;type&quot;: &quot;mood&quot;, &quot;value&quot;:&quot;love&quot;})
+
+def blue_mood(channel):
+    send_to_website({&quot;type&quot;: &quot;mood&quot;, &quot;value&quot;:&quot;miss&quot;})
+
+def green_mood(channel):
+    send_to_website({&quot;type&quot;: &quot;mood&quot;, &quot;value&quot;:&quot;proud&quot;})
+
+def yellow_mood(channel):
+    send_to_website({&quot;type&quot;: &quot;mood&quot;, &quot;value&quot;:&quot;hello&quot;})
+
+def pressed_hug(channel):
+    global hug_start
+    if GPIO.input(channel):
+        if hug_start is None:
+            hug_start = time.monotonic()
+    elif hug_start is not None:
+        duration = time.monotonic() - hug_start
+        hug_start = None
+        if duration &gt;= 0.1:
+            send_to_website({&quot;type&quot;: &quot;hug&quot;, &quot;value&quot;: round(duration,2 )})
+
+GPIO.add_event_detect(27, GPIO.FALLING, callback=yellow_mood)
+GPIO.add_event_detect(23, GPIO.FALLING, callback=red_mood)
+GPIO.add_event_detect(22, GPIO.FALLING, callback=blue_mood)
+GPIO.add_event_detect(17, GPIO.FALLING, callback=green_mood)
+GPIO.add_event_detect(21, GPIO.BOTH, callback=pressed_hug, bouncetime = 50)
+
+code_run = True
+drawing = False
+active_notification = False
+active_drawing = False
+
+motor_off_time = None
+MAX_HUG = 10
+
+while code_run:
+    #ANIMATION
+    pitft.update()
+    
+    if motor_off_time is not None and time.monotonic() &gt;= motor_off_time:
+        GPIO.output(26, GPIO.LOW)
+        motor_off_time = None
+        send_seen(&quot;hug&quot;)
+
+    for event in pygame.event.get():
+        if(event.type == MOUSEBUTTONDOWN):
+            x,y = pygame.mouse.get_pos()
+            if active_drawing:
+                if (x &gt; 10 and x &lt; 35 and y &gt; 205 and y &lt; 230):
+                    latest = old_drawings.pop()
+                    archived_drawings.append(latest)
+                    send_seen(&quot;drawing&quot;)
+                    if not old_drawings:
+                        active_drawing = False
+                continue
+
+            #CLOSE READ RECEIPT (touch is flipped from the display)
+            if old_receipts and (x &gt; 195 and x &lt; 310 and y &lt; 32):
+                old_receipts.pop()
+                continue
+
+            basic_background()
+
+            if (x &gt; 10 and x &lt; 35 and y &gt; 205 and y &lt; 230 and active_notification):
+                latest = old_notifications.pop()
+                send_seen(MOOD_KEYS[latest])
+                if not old_notifications:
+                    active_notification = False
+                if latest == &quot;Hello&quot;:
+                    GPIO.output(5, GPIO.LOW)
+                elif latest == &quot;I love you&quot;:
+                    GPIO.output(6, GPIO.LOW)
+                elif latest == &quot;I miss you&quot;:
+                    GPIO.output(13, GPIO.LOW)
+                elif latest == &quot;I&#x27;m proud of you&quot;:
+                    GPIO.output(19, GPIO.LOW)
+
+
+            #DRAWING
+            if (x &gt; 40 and x &lt; 280 and y &gt; 40 and y &lt; 200):
+                drawing = True
+                current_line = [(x,y)]
+            #QUIT
+            elif (x &lt; 30 and y &lt; 30):
+                code_run = False
+            #COLOR OPTIONS
+            elif (x &lt; 30 and y &gt; 200 and y &lt; 230):
+                current_color = BLACK
+            elif (x &lt; 30 and y &gt; 175 and y &lt; 185):
+                current_color = PEN_RED
+            elif (x &lt; 30 and y &gt; 140 and y &lt; 170):
+                current_color = PEN_BLUE
+            elif (x &lt; 30 and y &gt; 110 and y &lt; 140):
+                current_color = PEN_GREEN
+            elif (x &lt; 30 and y &gt; 80 and y &lt; 110):
+                current_color = PEN_PURPLE
+            elif (x &lt; 30 and y &gt; 40 and y &lt; 70):
+                current_color = WHITE
+                current_width = 10
+            #SIZE OPTIONS
+            elif (x &gt; 65 and x &lt; 95 and y &gt; 225):
+                current_width = 2
+            elif (x &gt; 35 and x &lt; 65 and y &gt; 225):
+                current_width = 4
+            #CLEAR
+            elif (x &gt; 130 and x &lt; 190 and y &gt; 210 and y &lt; 230):
+                current_line = []
+                drawing_lines = []
+                drawing_color = []
+                drawing_width = []
+            #SEND
+            elif (x &gt; 130 and x &lt; 190 and y &gt; 10 and y &lt; 30):
+                if drawing_lines:
+                    send_to_website({
+                        &quot;type&quot;: &quot;drawing&quot;,
+                        &quot;value&quot;: {
+                            &quot;lines&quot;: [[[280 - px, 200 - py] for px, py in line]
+                                      for line in drawing_lines],
+                            &quot;colors&quot;: drawing_color,
+                            &quot;widths&quot;: drawing_width
+                        },
+                    })
+            elif (x &gt; 32 and x &lt; 127 and y &gt; 6 and y &lt; 31):
+                if (len(archived_drawings) != 0 and not archived):
+                    archived = True
+                    archived_index = len(archived_drawings) - 1
+                    printed_index = 1
+                elif archived:
+                    archived = False
+            elif (x &gt; 240 and x &lt; 300 and y &gt; 90 and y &lt; 150):
+                if archived_index + 1 &lt; len(archived_drawings):
+                    archived_index = archived_index + 1
+                    printed_index = printed_index - 1
+            elif (x &gt; 20 and x &lt; 80 and y &gt; 90 and y &lt; 150):
+                if archived_index - 1 &gt; -1:
+                    archived_index = archived_index - 1
+                    printed_index = printed_index + 1
+
+            if (len(drawing_width) != 0):
+                if len(drawing_width) &gt; 1 and drawing_width[-1] == 10:
+                    current_width = drawing_width[-2]
+        elif(event.type == MOUSEBUTTONUP):
+            if drawing:
+                drawing = False
+                drawing_lines.append(current_line)
+                drawing_color.append(current_color)
+                drawing_width.append(current_width)
+                current_line = []
+    if drawing and not archived:
+        x,y = pygame.mouse.get_pos()
+
+        if (x &gt; 40 and x &lt; 280 and y &gt; 40 and y &lt; 200):
+            current_line.append((x,y))
+    basic_background()
+    selected_color_highlight(current_color, current_width)
+    if not archived:
+        current_drawing()
+    if active_notification:
+        latest = old_notifications[-1]
+        GPIO.output(5, GPIO.LOW)
+        GPIO.output(6, GPIO.LOW)
+        GPIO.output(13, GPIO.LOW)
+        GPIO.output(19, GPIO.LOW)
+        if latest == &quot;Hello&quot;:
+            GPIO.output(5, GPIO.HIGH)
+        elif latest == &quot;I love you&quot;:
+            GPIO.output(6, GPIO.HIGH)
+        elif latest == &quot;I miss you&quot;:
+            GPIO.output(13, GPIO.HIGH)
+        elif latest == &quot;I&#x27;m proud of you&quot;:
+            GPIO.output(19, GPIO.HIGH)
+        notification(latest)
+    if old_receipts:
+        receipt_box(old_receipts[-1])
+    if active_drawing:
+        drawing_popup(old_drawings[-1])
+    if motor_off_time is not None:
+        hug_banner()
+    if archived:
+        archived_drawing(archived_drawings[archived_index])
+
+
+    pygame.display.flip() 
+
+    #MOOD DETECT
+    while not message_queue.empty():
+        data = message_queue.get_nowait()
+        kind = data.get(&quot;type&quot;)
+        value = data.get(&quot;value&quot;)
+        
+        if kind == &quot;mood&quot;:
+            if value == &quot;hello&quot;:
+                old_notifications.append(&quot;Hello&quot;)
+            elif value == &quot;love&quot;:
+                old_notifications.append(&quot;I love you&quot;)
+            elif value == &quot;miss&quot;:
+                old_notifications.append(&quot;I miss you&quot;)
+            elif value == &quot;proud&quot;:
+                old_notifications.append(&quot;I&#x27;m proud of you&quot;)
+            else:
+                continue
+            active_notification = True
+        elif kind == &quot;drawing&quot;:
+            try:
+                old_drawings.append({
+                    &quot;lines&quot;: value[&quot;lines&quot;],
+                    &quot;colors&quot;: value[&quot;colors&quot;],
+                    &quot;widths&quot;: value[&quot;widths&quot;],
+                })
+                active_drawing = True
+            except (KeyError, TypeError):
+                print(&quot;Bad drawing message&quot;)
+        elif kind == &quot;hug&quot;:
+            if isinstance(value, (int,float)) and not isinstance(value,bool):
+                duration = min(max(float(value), 0.1), MAX_HUG)
+                GPIO.output(26, GPIO.HIGH)
+                motor_off_time = time.monotonic() + duration
+            else:
+                print(&quot;Bad Hug Message&quot;)
+        elif kind == &quot;seen&quot;:
+            if isinstance(value, str) and value in SEEN_TEXT:
+                old_receipts.append(SEEN_TEXT[value])
+
+shutdown_event.set()
+server_thread.join(timeout=2)
+del(pitft)
+pygame.quit()
+GPIO.output(26,GPIO.LOW)
+GPIO.remove_event_detect(27)
+GPIO.remove_event_detect(23)
+GPIO.remove_event_detect(22)
+GPIO.remove_event_detect(17)
+GPIO.remove_event_detect(21)
+GPIO.cleanup()</code></pre>
+              <h3 class="code-title">The Flask server <small>website/app.py</small></h3>
+              <pre class="code"><code># Flask server that passes messages between the website and Pi
+from flask import Flask, render_template, jsonify, request
+from gpiozero import LED
+from gpiozero import OutputDevice
+from pathlib import Path
+import socket
+import threading
+import time
+import json
+
+app = Flask(__name__)
+
+# LED numberings
+#yellow = LED(5)
+#green = LED(19)
+#red = LED(6)
+#blue = LED(13)
+
+# Motor
+# motor = OutputDevice(26)
+
+#mood_leds = {
+#    &quot;hello&quot;: yellow,
+#    &quot;love&quot;: red,
+#    &quot;miss&quot;: blue,
+#    &quot;proud&quot;: green
+#}
+
+recieved_messages = []
+next_id = 1 # every message should a get unique increasing id, prevents showing the same message twice
+messages_lock = threading.Lock() # lock to use one thread at a time
+
+def add_message(kind, value, sender):
+    global next_id
+    with messages_lock:
+        recieved_messages.append({&quot;id&quot;: next_id, &quot;type&quot;: kind, &quot;value&quot;: value,
+        &quot;from&quot;: sender, &quot;time&quot;: time.time()})
+        next_id += 1
+
+def pi_listener():
+    server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    
+    server.bind((&quot;127.0.0.1&quot;, 5003))
+    server.listen(5)
+    
+    print(&quot;Listening for PiTFT on 5003...&quot;)
+    
+    with server:
+        while True:
+            conn, addr = server.accept()         
+            with conn, conn.makefile(&quot;r&quot;, encoding=&quot;utf-8&quot;) as f:
+                msg = f.readline().strip() 
+                if msg:
+                    print(&quot;From PiTFT:&quot;, msg)
+                    try:
+                        data = json.loads(msg)
+                        add_message(data[&quot;type&quot;], data[&quot;value&quot;], &quot;pi&quot;)
+                        if data[&quot;type&quot;] == &quot;drawing&quot;:
+                            save_drawing(data[&quot;value&quot;])
+                    except (json.JSONDecodeError, KeyError) as e:
+                        print(&quot;Bad message from PiTFT:&quot;, msg, e)
+
+@app.route(&quot;/&quot;)
+def home():
+    return render_template(&quot;index.html&quot;)
+
+@app.route(&quot;/led/on&quot;, methods=[&quot;POST&quot;])
+def turn_led_on():
+    mood = request.get_json().get(&quot;mood&quot;)
+#    led = mood_leds.get(mood)
+#    if led is None:
+#        return jsonify({&quot;error&quot;: &quot;unknown mood&quot;}), 400
+
+#    led.on()
+    send_to_pitft(mood)
+    add_message(&quot;mood&quot;, mood, &quot;phone&quot;)
+
+    return jsonify({&quot;status&quot;: &quot;on&quot;, &quot;mood&quot;: mood})
+
+# fetch new messages that have arrived after a specific message ID
+@app.route(&quot;/messages&quot;)
+def get_messages():
+    #reads the number the browser puts in the URL and stores in after
+    after = int(request.args.get(&quot;after&quot;, 0))
+    with messages_lock:
+        new = [m for m in recieved_messages if m[&quot;id&quot;] &gt; after] #only keeping messages whose id is greater than the after number
+    return jsonify(new)
+
+@app.route(&quot;/drawing&quot;,methods = [&quot;POST&quot;])
+def send_drawing():
+    payload = request.get_json()
+    if not payload or payload.get(&quot;type&quot;) != &quot;drawing&quot;:
+        return jsonify ({&quot;error&quot;: &quot;bad drawing&quot;}), 400
+    if send_to_pitft(json.dumps(payload)):
+        return jsonify({&quot;status&quot;: &quot;sent&quot;})
+    return jsonify({&quot;error&quot;: &quot;pi not reachable&quot;}), 502
+
+@app.route(&quot;/hug&quot;, methods=[&quot;POST&quot;])
+def send_hug():
+    payload = request.get_json()
+    if not payload or payload.get(&quot;type&quot;) != &quot;hug&quot;:
+        return jsonify({&quot;error&quot;: &quot;bad hug&quot;}), 400
+    if send_to_pitft(json.dumps(payload)):
+        return jsonify({&quot;status&quot;: &quot;sent&quot;})
+    return jsonify({&quot;error&quot;: &quot;pi not reachable&quot;}), 502
+    
+# the website cleared a notification, so tell the piTFT it was received
+@app.route(&quot;/seen&quot;, methods=[&quot;POST&quot;])
+def send_seen():
+    value = (request.get_json() or {}).get(&quot;value&quot;)
+    if value not in (&quot;hello&quot;, &quot;love&quot;, &quot;miss&quot;, &quot;proud&quot;, &quot;drawing&quot;, &quot;hug&quot;):
+        return jsonify({&quot;error&quot;: &quot;bad seen&quot;}), 400
+    if send_to_pitft(json.dumps({&quot;type&quot;: &quot;seen&quot;, &quot;value&quot;: value})):
+        return jsonify({&quot;status&quot;: &quot;sent&quot;})
+    return jsonify({&quot;error&quot;: &quot;pi not reachable&quot;}), 502
+
+def send_to_pitft(message):
+    HOST = &#x27;127.0.0.1&#x27;
+    PORT = 5001
+
+    try:
+        with socket.create_connection((HOST, PORT), timeout=2) as client:
+            client.sendall((message + &#x27;\n&#x27;).encode(&#x27;utf-8&#x27;))
+
+        print(&quot;Sent to PiTFT:&quot;, message[:80])
+        return True
+
+    except OSError as e:
+        print(&quot;TCP communication error:&quot;, e)
+        return False
+
+# setting up the file for archived drawings
+ARCHIVE_FILE = Path(__file__).parent / &quot;drawings.jsonl&quot;
+archive_lock = threading.Lock()
+
+def save_drawing(drawing):
+    entry = {&quot;value&quot;: drawing}
+    try:
+        with archive_lock, open(ARCHIVE_FILE, &quot;a&quot;, encoding=&quot;utf-8&quot;) as x:
+            x.write(json.dumps(entry) + &quot;\n&quot;)
+    except OSError as e:
+        print(&quot;Couldn&#x27;t save drawing:&quot;, e)
+
+# saving archived drawings
+@app.route(&quot;/archive&quot;)
+def get_archive():
+    if not ARCHIVE_FILE.exists():
+        return jsonify([])
+    with archive_lock, open(ARCHIVE_FILE, encoding=&quot;utf-8&quot;) as f:
+        drawings = [json.loads(line) for line in f if line.strip()]
+    return jsonify(drawings[::-1])
+
+if __name__ == &quot;__main__&quot;:
+    # use_reloader=False: stops Flask from starting the file twice,
+    # which would try to grab the same GPIO pins twice
+    threading.Thread(target = pi_listener, daemon = True).start()
+    app.run(host=&quot;0.0.0.0&quot;, port=5002, debug=True, use_reloader=False)</code></pre>
+              <h3 class="code-title">The website page <small>website/templates/index.html</small></h3>
+              <pre class="code"><code>&lt;!DOCTYPE html&gt;
+&lt;!-- Whiteboard page for sending moods, doodles and hugs --&gt;
+&lt;html&gt;
+
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Linked Devices&lt;/title&gt;
+  
+  &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+  &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
+  &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Mansalva&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;/static/css/style.css&quot;&gt;
+
+  &lt;style&gt;
+    /* whiteboard frame */
+    .rectangle {
+      position: relative;
+      width: fit-content;
+      padding: 14px;
+      background-color: #c49a6c;
+      /* wood grain: faint dark and light lines */
+      background-image: repeating-linear-gradient(
+        rgba(90, 55, 25, 0.12) 0 2px,
+        transparent 2px 9px,
+        rgba(255, 235, 200, 0.10) 9px 11px,
+        transparent 11px 23px
+      );
+      border: 3px solid #2a2a2e;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      margin: 30px auto 60px;
+    }
+
+    /* marker tray */
+    .rectangle::after {
+      content: &quot;&quot;;
+      position: absolute;
+      left: 28%;
+      right: 28%;
+      bottom: -14px;
+      height: 16px;
+      background-color: #c49a6c;
+      background-image: repeating-linear-gradient(
+        rgba(90, 55, 25, 0.15) 0 1px,
+        transparent 1px 5px
+      );
+      border: 3px solid #2a2a2e;
+    }
+
+  &lt;/style&gt;
+
+&lt;/head&gt;
+
+&lt;body&gt;
+  &lt;h1&gt;Linked Devices&lt;/h1&gt;
+  &lt;div class=&quot;rectangle&quot;&gt;
+    &lt;div class=&quot;toolbar&quot;&gt;
+      &lt;button id=&quot;clear-btn&quot; class=&quot;tool-btn&quot;&gt;Clear&lt;/button&gt;
+      &lt;button id=&quot;eraser-btn&quot; class=&quot;tool-btn&quot;&gt;Eraser&lt;/button&gt;
+
+      &lt;!-- marker colors --&gt;
+      &lt;div class=&quot;swatches&quot;&gt;
+        &lt;button class=&quot;swatch active&quot; data-color=&quot;#2a2a2e&quot; title=&quot;Black&quot; style=&quot;background-color: #2a2a2e;&quot;&gt;&lt;/button&gt;
+        &lt;button class=&quot;swatch&quot; data-color=&quot;#c9605a&quot; title=&quot;Red&quot; style=&quot;background-color: #c9605a;&quot;&gt;&lt;/button&gt;
+        &lt;button class=&quot;swatch&quot; data-color=&quot;#4a78b5&quot; title=&quot;Blue&quot; style=&quot;background-color: #4a78b5;&quot;&gt;&lt;/button&gt;
+        &lt;button class=&quot;swatch&quot; data-color=&quot;#5a9a6a&quot; title=&quot;Green&quot; style=&quot;background-color: #5a9a6a;&quot;&gt;&lt;/button&gt;
+        &lt;button class=&quot;swatch&quot; data-color=&quot;#8a6bb0&quot; title=&quot;Purple&quot; style=&quot;background-color: #8a6bb0;&quot;&gt;&lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;!-- pen sizes (the dot inside shows the size) --&gt;
+      &lt;div class=&quot;sizes&quot;&gt;
+        &lt;button class=&quot;size-btn active&quot; data-size=&quot;6&quot; title=&quot;Thin&quot;&gt;&lt;span style=&quot;width: 6px; height: 6px;&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+        &lt;button class=&quot;size-btn&quot; data-size=&quot;12&quot; title=&quot;Thick&quot;&gt;&lt;span style=&quot;width: 12px; height: 12px;&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;div class=&quot;toolbar mood-toolbar&quot;&gt;
+      &lt;button class=&quot;tool-btn mood-btn&quot; data-mood=&quot;hello&quot;&gt;Hello&lt;/button&gt;
+      &lt;button class=&quot;tool-btn mood-btn&quot; data-mood=&quot;love&quot;&gt;I love you&lt;/button&gt;
+      &lt;button class=&quot;tool-btn mood-btn&quot; data-mood=&quot;miss&quot;&gt;I miss you&lt;/button&gt;
+      &lt;button class=&quot;tool-btn mood-btn&quot; data-mood=&quot;proud&quot;&gt;I&#x27;m proud of you&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;!-- hug notification: covers the mood banner until the hug is over --&gt;
+    &lt;div id=&quot;hug-notification&quot; class=&quot;banner&quot; hidden&gt;Hug in progress &amp;hearts;&amp;#xFE0E;&lt;/div&gt;
+    &lt;!-- mood notification: shows at the top of the whiteboard --&gt;
+    &lt;div id=&quot;notification&quot; class=&quot;banner&quot; hidden&gt;
+      &lt;span id=&quot;notification-text&quot;&gt;&lt;/span&gt;
+      &lt;button id=&quot;notification-close&quot; aria-label=&quot;Dismiss&quot;&gt;&amp;times;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;!-- doodle notification: shows over the whiteboard --&gt;
+    &lt;div id=&quot;drawing-popup&quot; hidden&gt;
+      &lt;button id=&quot;drawing-popup-close&quot; aria-label=&quot;Close&quot;&gt;&amp;times;&lt;/button&gt;
+      &lt;p class=&quot;popup-title&quot;&gt;Drawing Received&lt;/p&gt;
+      &lt;canvas id=&quot;received-canvas&quot; width=&quot;720&quot; height=&quot;480&quot;&gt;&lt;/canvas&gt;
+    &lt;/div&gt;
+
+    &lt;canvas id=&quot;doodle-canvas&quot; width=&quot;720&quot; height=&quot;480&quot;&gt;&lt;/canvas&gt;
+    &lt;!-- archived drawings --&gt;
+    &lt;div id=&quot;archive-view&quot; hidden&gt;
+      &lt;canvas id=&quot;archive-canvas&quot; width=&quot;720&quot; height=&quot;480&quot;&gt;&lt;/canvas&gt;
+      &lt;span id=&quot;archive-count&quot;&gt;&lt;/span&gt;
+      &lt;button id=&quot;archive-prev&quot; aria-label=&quot;Newer drawing&quot;&gt;&amp;larr;&lt;/button&gt;
+      &lt;button id=&quot;archive-next&quot; aria-label=&quot;Older drawing&quot;&gt;&amp;rarr;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;button id=&quot;archive-btn&quot;&gt;Drawing Archive&lt;/button&gt;
+    &lt;button id=&quot;send-btn&quot;&gt;Send ✈&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;!-- hug: press and hold the heart --&gt;
+  &lt;div class=&quot;hug-area&quot;&gt;
+    &lt;button id=&quot;hug-btn&quot; aria-label=&quot;Hold to send a hug&quot;&gt;
+      &lt;svg class=&quot;heart&quot; viewBox=&quot;0 0 24 24&quot;&gt;
+        &lt;path d=&quot;M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.9 4.5 6.6 4.5c2.2 0 3.6 1.2 5.4 3.2 1.8-2 3.2-3.2 5.4-3.2 3.7 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z&quot;
+              fill=&quot;#e8a0a0&quot; stroke=&quot;#2a2a2e&quot; stroke-width=&quot;1.2&quot; stroke-linejoin=&quot;round&quot;/&gt;
+      &lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;p class=&quot;hug-label&quot;&gt;hold to hug&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;!-- read receipt: shows in the corner of the screen --&gt;
+  &lt;div id=&quot;receipt&quot; hidden&gt;
+    &lt;span id=&quot;receipt-text&quot;&gt;&lt;/span&gt;
+    &lt;button id=&quot;receipt-close&quot; aria-label=&quot;Dismiss&quot;&gt;&amp;times;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;script src=&quot;/static/js/script.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+
+&lt;/html&gt;</code></pre>
+              <h3 class="code-title">The website script <small>website/static/js/script.js</small></h3>
+              <pre class="code"><code>// Drawing, sending and receiving messages on the website
+// Find the canvas on the page and get its 2D drawing tool (the &quot;context&quot;)
+const canvas = document.getElementById(&#x27;doodle-canvas&#x27;);
+const line = canvas.getContext(&#x27;2d&#x27;);
+
+// initial drawing setup, subject to change
+line.lineWidth = 6;             
+line.lineCap = &#x27;round&#x27;;
+line.lineJoin = &#x27;round&#x27;;
+line.strokeStyle = &#x27;#2a2a2e&#x27;;   
+
+let isDrawing = false;
+
+// Remember every stroke
+let drawingLines = []
+let drawingColors = []
+let drawingWidths = []
+let currentLine = []
+
+canvas.addEventListener(&quot;mousedown&quot;, (e) =&gt; {
+    isDrawing = true;
+    line.beginPath();
+    line.moveTo(e.offsetX, e.offsetY);
+    currentLine = [[e.offsetX, e.offsetY]];
+});
+
+canvas.addEventListener(&quot;mousemove&quot;, (e) =&gt; {
+    if (!isDrawing)
+        return;
+
+    line.lineTo(e.offsetX, e.offsetY);
+    line.stroke();
+
+    // Add point to current stroke
+    currentLine.push([e.offsetX, e.offsetY]);
+});
+
+canvas.addEventListener(&quot;mouseup&quot;, (e) =&gt; {
+    isDrawing = false;
+
+    // Save finished stroke
+    if (currentLine.length &gt; 0) {
+        drawingLines.push(currentLine);
+        drawingColors.push(isErasing ? &quot;eraser&quot; : penColor);
+        drawingWidths.push(isErasing ? &quot;eraser&quot; : penSize)
+    }
+    currentLine = [];
+});
+
+// tool buttons
+const clearBtn = document.getElementById(&#x27;clear-btn&#x27;);
+const eraserBtn = document.getElementById(&#x27;eraser-btn&#x27;);
+let isErasing = false;
+let penColor = &#x27;#2a2a2e&#x27;;
+let penSize = 6;
+
+// Go back to drawing with the current pen color and size (eraser off)
+function usePen() {
+    isErasing = false;
+    line.globalCompositeOperation = &#x27;source-over&#x27;;
+    line.strokeStyle = penColor;
+    line.lineWidth = penSize;
+    eraserBtn.classList.remove(&#x27;active&#x27;);
+    canvas.classList.remove(&#x27;erasing&#x27;);
 }
-              </code></pre>
+
+// Clear
+clearBtn.addEventListener(&quot;click&quot;, () =&gt; {
+    line.clearRect(0, 0, canvas.width, canvas.height);
+    drawingLines = [];
+    drawingColors = [];
+    drawingWidths = [];
+});
+
+// Eraser
+eraserBtn.addEventListener(&quot;click&quot;, () =&gt; {
+    if (isErasing) {
+        usePen();
+        return;
+    }
+    isErasing = true;
+    line.globalCompositeOperation = &#x27;destination-out&#x27;;
+    line.lineWidth = 30;
+    eraserBtn.classList.add(&#x27;active&#x27;);   // pressed-in look
+    canvas.classList.add(&#x27;erasing&#x27;);     // flipped-pencil cursor
+});
+
+// Marker colors
+document.querySelectorAll(&#x27;.swatch&#x27;).forEach((btn) =&gt; {
+    btn.addEventListener(&quot;click&quot;, () =&gt; {
+        document.querySelectorAll(&#x27;.swatch&#x27;).forEach((b) =&gt; b.classList.remove(&#x27;active&#x27;));
+        btn.classList.add(&#x27;active&#x27;);
+        penColor = btn.dataset.color;
+        usePen();
+    });
+});
+
+// Pen sizes
+document.querySelectorAll(&#x27;.size-btn&#x27;).forEach((btn) =&gt; {
+    btn.addEventListener(&quot;click&quot;, () =&gt; {
+        document.querySelectorAll(&#x27;.size-btn&#x27;).forEach((b) =&gt; b.classList.remove(&#x27;active&#x27;));
+        btn.classList.add(&#x27;active&#x27;);
+        penSize = Number(btn.dataset.size);
+        usePen();
+    });
+});
+
+// -----DOODLE SHARING-----
+// sends to the pi + shrinks to size of piTFT
+
+const PITFT_SCALE = 3;
+const ERASER_WIDTH = 30;
+const PI_SCREEN = [255, 255, 255]
+
+
+// converting Hex Colors to RGB
+function HextoRGB(hex) {
+    const x = parseInt(hex.slice(1), 16);
+    return [(x &gt;&gt; 16) &amp; 255, (x &gt;&gt; 8) &amp; 255, x &amp; 255];
+}
+
+function packageDrawing(){
+    return{
+        type: &quot;drawing&quot;,
+        value: {
+            lines: drawingLines.map(function (stroke){
+                        return stroke.map(function (point){
+                            return [
+                                Math.round(point[0] / PITFT_SCALE), // point x
+                                Math.round(point[1] / PITFT_SCALE)  // point y
+                            ];
+                        });
+                    }),
+            colors: drawingColors.map(function (c){
+                        if (c === &quot;eraser&quot;){
+                            return PI_SCREEN; // if erased, everything is white
+                        }
+                        return HextoRGB(c); // converting to RBG
+                    }),
+            widths: drawingWidths.map(function (w){
+                        let px = w;
+                        if (w === &quot;eraser&quot;){
+                            px = ERASER_WIDTH;
+                        }
+                        return Math.max(1, Math.round(px / PITFT_SCALE));
+                    })
+        }
+    }
+}
+
+// setting up the send button
+const sendButton = document.getElementById(&#x27;send-btn&#x27;);
+
+async function sendDrawing() {
+    if (drawingLines.length === 0) {
+        console.log(&quot;Nothing to send&quot;);
+        return;
+    }
+
+    try {
+        const response = await fetch(&quot;/drawing&quot;, {
+            method: &quot;POST&quot;,
+            headers: { &quot;Content-Type&quot;: &quot;application/json&quot; },
+            body: JSON.stringify(packageDrawing())
+        });
+        if (response.ok) {
+            console.log(&quot;Drawing sent&quot;);
+        } else {
+            console.log(&quot;Drawing failed:&quot;, await response.text());
+        }
+    } catch (err) {
+        console.log(&quot;Couldn&#x27;t reach the server:&quot;, err);
+    }
+}
+
+sendButton.addEventListener(&quot;click&quot;, sendDrawing);
+
+// -----MOOD SHARING-----
+// sends to the pi
+async function sendMood(mood) {
+    const response = await fetch(&quot;/led/on&quot;, {
+        method: &quot;POST&quot;,
+        headers: { &quot;Content-Type&quot;: &quot;application/json&quot; },
+        body: JSON.stringify({ mood: mood })
+    });
+}
+// hooking up
+const helloBtn = document.querySelector(&#x27;.mood-btn[data-mood=&quot;hello&quot;]&#x27;);
+helloBtn.addEventListener(&quot;click&quot;, () =&gt; {
+    sendMood(&quot;hello&quot;);
+});
+const missBtn = document.querySelector(&#x27;.mood-btn[data-mood=&quot;miss&quot;]&#x27;);
+missBtn.addEventListener(&quot;click&quot;, () =&gt; {
+    sendMood(&quot;miss&quot;);
+});
+const proudBtn = document.querySelector(&#x27;.mood-btn[data-mood=&quot;proud&quot;]&#x27;);
+proudBtn.addEventListener(&quot;click&quot;, () =&gt; {
+    sendMood(&quot;proud&quot;);
+});
+const loveBtn = document.querySelector(&#x27;.mood-btn[data-mood=&quot;love&quot;]&#x27;);
+loveBtn.addEventListener(&quot;click&quot;, () =&gt; {
+    sendMood(&quot;love&quot;);
+});
+
+// haptic hug
+const hugBtn = document.getElementById(&#x27;hug-btn&#x27;);
+let hugStart = null;
+
+// Sends a hug to the other device
+async function sendHug(seconds) {
+    try{
+        const response = await fetch(&quot;/hug&quot;,{
+            method: &quot;POST&quot;,
+            headers: {&quot;Content-Type&quot;: &quot;application/json&quot;},
+            body: JSON.stringify({ type: &quot;hug&quot;, value: seconds })
+        });
+        if (response.ok) {
+            console.log(&quot;Hug sent, seconds:&quot;, seconds);
+        }
+        else {
+            console.log(&quot;Hug failed:&quot;, await response.text());
+        }
+    } catch(err) {
+        console.log(&quot;Couldn&#x27;t reach the server:&quot;, err)
+    }
+}
+
+// press hug
+hugBtn.addEventListener(&quot;pointerdown&quot;, (e) =&gt; {
+    e.preventDefault();
+    hugStart = performance.now();
+    hugBtn.classList.add(&#x27;holding&#x27;);
+    hugBtn.setPointerCapture(e.pointerId);  // keep tracking even if the finger slides off
+});
+
+// release hug
+function endHug() {
+    if (hugStart === null)
+        return;
+    const seconds = (performance.now() - hugStart) / 1000;
+    hugStart = null;
+    hugBtn.classList.remove(&#x27;holding&#x27;);
+
+    if (seconds &gt;= 0.1){
+        sendHug(Number(seconds.toFixed(2)));
+    }
+}
+
+hugBtn.addEventListener(&quot;pointerup&quot;, endHug);
+hugBtn.addEventListener(&quot;pointercancel&quot;, endHug);
+
+// stop the phone&#x27;s long-press menu from popping up on the heart
+hugBtn.addEventListener(&quot;contextmenu&quot;, (e) =&gt; e.preventDefault());
+
+// Receiving messages from PI (moods + doodles + hugs)
+const mood_sent = {
+    hello: &quot;Hello&quot;,
+    love: &quot;I love you&quot;,
+    miss: &quot;I miss you&quot;,
+    proud: &quot;I&#x27;m proud of you&quot;
+};
+const seen_text = { ...mood_sent, drawing: &quot;Drawing&quot;, hug: &quot;Hug&quot; };   // names used in read receipts
+const notificationfinder = document.getElementById(&#x27;notification&#x27;);
+const notificationText = document.getElementById(&#x27;notification-text&#x27;);    // where the message words go
+const notificationClose = document.getElementById(&#x27;notification-close&#x27;);  // the x button
+
+const drawingPopup = document.getElementById(&#x27;drawing-popup&#x27;);
+const drawingPopupClose = document.getElementById(&#x27;drawing-popup-close&#x27;);
+const receivedCanvas = document.getElementById(&#x27;received-canvas&#x27;);
+const receivedCtx = receivedCanvas.getContext(&#x27;2d&#x27;);
+
+// draws a doodle on any canvas
+function paintDrawing(ctx, drawing, scale){
+    ctx.fillStyle = &quot;white&quot;;
+    ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+    ctx.lineCap = &#x27;round&#x27;;
+    ctx.lineJoin = &#x27;round&#x27;;
+    drawing.lines.forEach((stroke, i) =&gt; {
+        if (stroke.length === 0) return;
+        ctx.strokeStyle = `rgb(${drawing.colors[i].join(&quot;,&quot;)})`;
+        ctx.lineWidth = drawing.widths[i] * scale;
+        ctx.beginPath();
+        ctx.moveTo(stroke[0][0] * scale, stroke[0][1] * scale);
+        for (const p of stroke) ctx.lineTo(p[0] * scale, p[1] * scale);
+        ctx.stroke();
+    });
+}
+
+function drawReceived(drawing){
+    paintDrawing(receivedCtx, drawing, PITFT_SCALE);
+    drawingPopup.hidden = false;
+}
+
+// -----READ RECEIPTS-----
+// messages already cleared, saved in the browser so a refresh doesn&#x27;t show them again
+const closedMessages = JSON.parse(localStorage.getItem(&quot;closedMessages&quot;) || &quot;[]&quot;);
+
+function rememberClosed(msg){
+    closedMessages.push(msg.time);
+    localStorage.setItem(&quot;closedMessages&quot;, JSON.stringify(closedMessages));
+}
+
+// tells the pi that its message was cleared here (&quot;love&quot;, &quot;drawing&quot;, &quot;hug&quot;...)
+async function sendSeen(value){
+    try {
+        const response = await fetch(&quot;/seen&quot;, {
+            method: &quot;POST&quot;,
+            headers: { &quot;Content-Type&quot;: &quot;application/json&quot; },
+            body: JSON.stringify({ value: value })
+        });
+        if (!response.ok) {
+            console.log(&quot;Receipt failed:&quot;, await response.text());
+        }
+    } catch (err) {
+        console.log(&quot;Couldn&#x27;t reach the server:&quot;, err);
+    }
+}
+
+// doodles waiting to be closed, newest on top (same as old_drawings on the piTFT)
+const oldDrawings = [];
+
+drawingPopupClose.addEventListener(&quot;click&quot;, () =&gt; {
+    const closed = oldDrawings.pop();
+    if (closed !== undefined) {
+        rememberClosed(closed);
+        sendSeen(&quot;drawing&quot;);
+    }
+    if (oldDrawings.length &gt; 0) {
+        drawReceived(oldDrawings[oldDrawings.length - 1].value);
+    } else {
+        drawingPopup.hidden = true;
+    }
+});
+
+// Hug banner: stays up for as long as the hug lasted, then goes away by itself
+const hugNotification = document.getElementById(&#x27;hug-notification&#x27;);
+const MAX_HUG = 10;   // seconds, same cap as piTFT_UI.py
+let hugTimer = null;
+
+function showHug(value){
+    if (typeof value !== &quot;number&quot;) {
+        console.log(&quot;Bad hug message:&quot;, value);
+        return;
+    }
+    const seconds = Math.min(Math.max(value, 0.1), MAX_HUG);
+    hugNotification.hidden = false;
+    clearTimeout(hugTimer);   // a newer hug restarts the timer
+    hugTimer = setTimeout(() =&gt; {
+        hugNotification.hidden = true;
+        sendSeen(&quot;hug&quot;);
+    }, seconds * 1000);
+}
+
+// Mood lights: same system as the piTFT (old_notifications in piTFT_UI.py)
+// the newest mood&#x27;s button is lit, closing it goes back to the one before
+const oldNotifications = [];
+
+function updateMoodLight(){
+    const latest = oldNotifications[oldNotifications.length - 1];
+    // all lights off except the latest mood&#x27;s
+    document.querySelectorAll(&#x27;.mood-btn&#x27;).forEach((btn) =&gt; {
+        btn.classList.toggle(&#x27;lit&#x27;, latest !== undefined &amp;&amp; btn.dataset.mood === latest.value);
+    });
+    if (latest === undefined) {
+        notificationfinder.hidden = true;
+        return;
+    }
+    notificationText.textContent = &quot;Message Received: &quot; + (mood_sent[latest.value] || latest.value);
+    notificationfinder.dataset.mood = latest.value;   // lets CSS color the dot to match the mood
+    notificationfinder.hidden = false;
+}
+
+// read receipts in the corner, newest on top
+const receiptBox = document.getElementById(&#x27;receipt&#x27;);
+const receiptText = document.getElementById(&#x27;receipt-text&#x27;);
+const oldReceipts = [];
+
+function updateReceipt(){
+    const latest = oldReceipts[oldReceipts.length - 1];
+    receiptBox.hidden = (latest === undefined);
+    if (latest !== undefined) {
+        receiptText.textContent = `Recipient received &quot;${seen_text[latest.value] || latest.value}&quot;`;
+    }
+}
+
+document.getElementById(&#x27;receipt-close&#x27;).addEventListener(&quot;click&quot;, () =&gt; {
+    const closed = oldReceipts.pop();
+    if (closed !== undefined) rememberClosed(closed);
+    updateReceipt();
+});
+
+let lastId = 0;
+function showNotification(msg){
+    if (msg.from !== &quot;pi&quot;) return;   //dismiss
+    if (closedMessages.includes(msg.time)) return;   //already cleared
+    if (msg.type === &quot;seen&quot;){
+        oldReceipts.push(msg);
+        updateReceipt();
+    }
+    else if (msg.type === &quot;mood&quot;){
+        oldNotifications.push(msg);
+        updateMoodLight();
+    }
+    else if (msg.type === &quot;drawing&quot;){
+        oldDrawings.push(msg);
+        drawReceived(msg.value);
+    }
+    else if (msg.type === &quot;hug&quot;){
+        rememberClosed(msg);   // hugs clear themselves, so don&#x27;t replay them on refresh
+        showHug(msg.value);
+    }
+}
+
+// the x in the corner closes the latest mood and tells the pi
+notificationClose.addEventListener(&quot;click&quot;, () =&gt; {
+    const closed = oldNotifications.pop();
+    if (closed !== undefined) {
+        rememberClosed(closed);
+        sendSeen(closed.value);
+    }
+    updateMoodLight();
+});
+
+async function checkMessages(){
+    try {
+        const response = await fetch(`/messages?after=${lastId}`);
+        const newMessages = await response.json();
+        for (const msg of newMessages) {
+            console.log(&quot;Got message: &quot;, msg);
+            lastId = msg.id;
+            showNotification(msg);
+        }
+    } catch (err) {
+        console.log(&quot;Couldn&#x27;t check messages:&quot;, err);
+    }
+}
+
+checkMessages();                    
+setInterval(checkMessages, 1000); //check every 1 second
+
+// -----DRAWING ARCHIVE-----
+const archiveBtn = document.getElementById(&#x27;archive-btn&#x27;);
+const archiveView = document.getElementById(&#x27;archive-view&#x27;);
+const archiveCanvas = document.getElementById(&#x27;archive-canvas&#x27;);
+const archiveCtx = archiveCanvas.getContext(&#x27;2d&#x27;);
+const archiveCount = document.getElementById(&#x27;archive-count&#x27;);
+const archivePrev = document.getElementById(&#x27;archive-prev&#x27;);
+const archiveNext = document.getElementById(&#x27;archive-next&#x27;);
+const drawingTools = document.querySelectorAll(&#x27;.toolbar:not(.mood-toolbar) button, #send-btn&#x27;);
+
+let archive = []; // newest first
+let archiveIndex = 0;
+
+function showArchiveDrawing(){
+    if (archive.length &gt; 0) {
+        paintDrawing(archiveCtx, archive[archiveIndex].value, PITFT_SCALE);
+        archiveCount.textContent = `${archiveIndex + 1}/${archive.length}`;
+    } else {
+        archiveCtx.clearRect(0, 0, archiveCanvas.width, archiveCanvas.height);
+        archiveCount.textContent = &quot;No drawings yet&quot;;
+    }
+    archivePrev.disabled = archiveIndex === 0;
+    archiveNext.disabled = archiveIndex &gt;= archive.length - 1;
+}
+function setArchiveOpen(open){
+    archiveView.hidden = !open;
+    drawingTools.forEach((btn) =&gt; { btn.disabled = open; });
+    archiveBtn.textContent = open ? &quot;Return&quot; : &quot;Drawing Archive&quot;;
+}
+
+archiveBtn.addEventListener(&quot;click&quot;, async () =&gt; {
+    if (!archiveView.hidden){
+        setArchiveOpen(false);
+        return;
+    }
+    try {
+        const response = await fetch(&quot;/archive&quot;);
+        if (!response.ok) throw new Error(`Server returned ${response.status}`);
+        archive = await response.json();
+        archiveIndex = 0;
+        showArchiveDrawing();
+        setArchiveOpen(true);
+    } catch (err){
+        console.log(&quot;Couldn&#x27;t load archive:&quot;, err);
+    }
+});
+
+archivePrev.addEventListener(&quot;click&quot;, () =&gt; { archiveIndex--; showArchiveDrawing(); });
+archiveNext.addEventListener(&quot;click&quot;, () =&gt; { archiveIndex++; showArchiveDrawing(); });</code></pre>
+              <h3 class="code-title">The website styles <small>website/static/css/style.css</small></h3>
+              <pre class="code"><code>/* Whiteboard look and layout for the website */
+@font-face {
+    font-family: &#x27;Mansalva Full&#x27;;
+    src: url(&#x27;/static/fonts/Mansalva-Regular.ttf&#x27;) format(&#x27;truetype&#x27;);
+}
+
+/* warm light-gray page with faint graph-paper lines */
+body {
+  background-color: #f5f4f2;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+
+#doodle-canvas {
+    background: linear-gradient(135deg, #ffffff 60%, #f1f2f4);
+    border: 3px solid #2a2a2e;
+    display: block;
+    margin: 0;
+    height: auto;
+    touch-action: none;
+    /* pencil cursor */
+    cursor: url(&quot;data:image/svg+xml,&lt;svg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;32&#x27; height=&#x27;32&#x27; viewBox=&#x27;0 0 32 32&#x27;&gt;&lt;g transform=&#x27;rotate(-45 16 16)&#x27; stroke=&#x27;%232a2a2e&#x27; stroke-width=&#x27;0.8&#x27; stroke-linejoin=&#x27;round&#x27;&gt;&lt;polygon points=&#x27;-2,16 7,12.5 7,19.5&#x27; fill=&#x27;%23ecd2ad&#x27;/&gt;&lt;polygon points=&#x27;-2,16 2,14.44 2,17.56&#x27; fill=&#x27;%233b3b40&#x27;/&gt;&lt;rect x=&#x27;29&#x27; y=&#x27;12.5&#x27; width=&#x27;5&#x27; height=&#x27;7&#x27; rx=&#x27;1.5&#x27; fill=&#x27;%23e3a3b1&#x27;/&gt;&lt;rect x=&#x27;7&#x27; y=&#x27;12.5&#x27; width=&#x27;20&#x27; height=&#x27;7&#x27; fill=&#x27;%23f7e08a&#x27;/&gt;&lt;rect x=&#x27;27&#x27; y=&#x27;12.5&#x27; width=&#x27;2.5&#x27; height=&#x27;7&#x27; fill=&#x27;%23c8c9cd&#x27;/&gt;&lt;/g&gt;&lt;/svg&gt;&quot;) 3 29, auto;
+}
+
+/* eraser cursor: same pencil flipped so the eraser end is the point */
+#doodle-canvas.erasing {
+    cursor: url(&quot;data:image/svg+xml,&lt;svg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;32&#x27; height=&#x27;32&#x27; viewBox=&#x27;0 0 32 32&#x27;&gt;&lt;g transform=&#x27;rotate(135 16 16)&#x27; stroke=&#x27;%232a2a2e&#x27; stroke-width=&#x27;0.8&#x27; stroke-linejoin=&#x27;round&#x27;&gt;&lt;polygon points=&#x27;-2,16 7,12.5 7,19.5&#x27; fill=&#x27;%23ecd2ad&#x27;/&gt;&lt;polygon points=&#x27;-2,16 2,14.44 2,17.56&#x27; fill=&#x27;%233b3b40&#x27;/&gt;&lt;rect x=&#x27;29&#x27; y=&#x27;12.5&#x27; width=&#x27;5&#x27; height=&#x27;7&#x27; rx=&#x27;1.5&#x27; fill=&#x27;%23e3a3b1&#x27;/&gt;&lt;rect x=&#x27;7&#x27; y=&#x27;12.5&#x27; width=&#x27;20&#x27; height=&#x27;7&#x27; fill=&#x27;%23f7e08a&#x27;/&gt;&lt;rect x=&#x27;27&#x27; y=&#x27;12.5&#x27; width=&#x27;2.5&#x27; height=&#x27;7&#x27; fill=&#x27;%23c8c9cd&#x27;/&gt;&lt;/g&gt;&lt;/svg&gt;&quot;) 4 28, auto;
+}
+
+/* tool bar to the left of the whiteboard */
+.toolbar {
+    position: absolute;
+    right: calc(100% + 20px);
+    top: -3px;
+    bottom: -3px;
+    width: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 14px;
+    align-items: center;
+    padding: 12px 0;
+    box-sizing: border-box;
+    background-color: white;
+    border: 3px solid #2a2a2e;
+}
+
+/* round tool buttons */
+.tool-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 3px solid #2a2a2e;
+    padding: 0;
+    font-family: &#x27;Mansalva&#x27;, cursive;
+    font-size: 16px;
+    color: #3b3b40;
+    cursor: pointer;
+}
+
+#clear-btn {
+    background-color: white;
+}
+
+#eraser-btn {
+    background-color: #e3a3b1;
+}
+
+/* eraser turned on */
+#eraser-btn.active {
+    box-shadow: 0 0 0 3px #2a2a2e;
+}
+
+/* mood toolbar */
+.mood-toolbar {
+    right: auto;
+    left: calc(100% + 20px);
+}
+
+/* mood buttons */
+.mood-btn {
+    width: 66px;
+    height: 66px;
+    padding: 0 6px;
+    font-size: 13px;
+    line-height: 1.05;
+    transition: transform 0.1s;
+}
+
+/* quick &quot;pop&quot; when clicked */
+.mood-btn:active {
+    transform: scale(0.88);
+}
+
+.mood-btn[data-mood=&quot;hello&quot;] { background-color: #f7e08a; }
+.mood-btn[data-mood=&quot;love&quot;]  { background-color: #e8a0a0; }
+.mood-btn[data-mood=&quot;miss&quot;]  { background-color: #a9c6e8; }
+.mood-btn[data-mood=&quot;proud&quot;] { background-color: #a8d5b0; }
+
+/* lit up like an LED: the pi sent this mood and it hasn&#x27;t been closed yet */
+.mood-btn.lit {
+    box-shadow: 0 0 12px 4px var(--led);
+}
+
+.mood-btn[data-mood=&quot;hello&quot;] { --led: #ffdd1f; }
+.mood-btn[data-mood=&quot;love&quot;]  { --led: #ff4d4d; }
+.mood-btn[data-mood=&quot;miss&quot;]  { --led: #4da3ff; }
+.mood-btn[data-mood=&quot;proud&quot;] { --led: #3ddc6b; }
+
+/* marker colors + pen sizes */
+.swatches,
+.sizes {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.swatch,
+.size-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid #2a2a2e;
+    padding: 0;
+    cursor: pointer;
+}
+
+.size-btn {
+    background-color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* dot inside size button */
+.size-btn span {
+    display: block;
+    border-radius: 50%;
+    background-color: #2a2a2e;
+}
+
+.swatch.active,
+.size-btn.active {
+    box-shadow: 0 0 0 2px #2a2a2e;
+}
+
+/* ---- send button ---- */
+#send-btn {
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    bottom: -19px;
+    transform: translateX(-50%);
+    height: 32px;
+    padding: 0 18px;
+    border-radius: 16px;
+    border: 3px solid #2a2a2e;
+    background-color: white;
+    font-family: &#x27;Mansalva&#x27;, cursive;
+    font-size: 17px;
+    color: #3b3b40;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+#send-btn:active {
+    transform: translateX(-50%) scale(0.92);
+}
+
+#send-btn:disabled {
+    cursor: default;
+}
+
+/* ---- drawing archive box: below the whiteboard, on the right ---- */
+#archive-btn {
+    position: absolute;
+    z-index: 1;
+    right: -3px;              /* lines up with the edge of the frame */
+    top: calc(100% + 18px);   /* just below the frame */
+    height: 32px;
+    padding: 0 12px;
+    border: 3px solid #2a2a2e;
+    background-color: white;
+    font-family: &#x27;Mansalva&#x27;, cursive;
+    font-size: 17px;
+    color: #3b3b40;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+/* ---- hug heart ---- */
+.hug-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: -15px;
+    padding: 0 0 40px;
+}
+
+#hug-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    transform: scale(1);
+    /* springy shrink back when you let go */
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* while held */
+#hug-btn.holding {
+    transform: scale(1.8);
+    transition: transform 2s linear;
+}
+
+.heart {
+    display: block;
+    width: 70px;
+    height: 70px;
+}
+
+/* shake the whole time it&#x27;s held */
+#hug-btn.holding .heart {
+    animation: shake 0.15s infinite;
+}
+
+@keyframes shake {
+    0%   { transform: translate(0, 0) rotate(0deg); }
+    25%  { transform: translate(-2px, 1px) rotate(-4deg); }
+    50%  { transform: translate(1px, -1px) rotate(3deg); }
+    75%  { transform: translate(2px, 1px) rotate(-2deg); }
+    100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+.hug-label {
+    margin: 8px 0 0;
+    font-family: &#x27;Mansalva&#x27;, cursive;
+    font-size: 18px;
+    color: #3b3b40;
+}
+
+/* Notification Banner: moods + hugs from the pi */
+.banner {
+    /* placed relative to the whiteboard frame (.rectangle) */
+    position: absolute;
+    z-index: 10;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: calc(100% - 60px);
+    box-sizing: border-box;
+    padding: 8px 12px;
+    border: 3px solid #2a2a2e;
+    background-color: white;
+    font-family: &#x27;Mansalva&#x27;, cursive;
+    font-size: 20px;
+    color: #3b3b40;
+}
+
+#notification {
+    padding-right: 34px;   /* extra room on the right for the x */
+}
+
+/* the whole whiteboard shakes while a hug from the pi is showing */
+.rectangle:has(#hug-notification:not([hidden])) {
+    animation: board-shake 0.3s linear infinite;
+}
+
+@keyframes board-shake {
+    0%   { transform: translate(0, 0) rotate(0deg); }
+    25%  { transform: translate(-4px, 2px) rotate(-0.4deg); }
+    50%  { transform: translate(3px, -2px) rotate(0.3deg); }
+    75%  { transform: translate(4px, 2px) rotate(-0.3deg); }
+    100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+/* small x in the top-right corner */
+#notification-close, #drawing-popup-close, #receipt-close {
+    position: absolute;
+    top: 2px;
+    right: 6px;
+    padding: 0;
+    border: none;
+    background: none;
+    font-family: sans-serif;
+    font-size: 18px;
+    line-height: 1;
+    color: #3b3b40;
+    cursor: pointer;
+}
+
+#notification-close:hover, #drawing-popup-close:hover, #receipt-close:hover {
+    color: #c9605a;
+}
+
+.banner[hidden] {
+    display: none;
+}
+
+/* like the piTFT: a hug covers the mood banner, which comes back after */
+#hug-notification:not([hidden]) ~ #notification {
+    visibility: hidden;
+}
+
+/* little dot in the matching mood color */
+#notification::before {
+    content: &quot;&quot;;
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid #2a2a2e;
+    background-color: white;
+}
+
+#notification[data-mood=&quot;hello&quot;]::before { background-color: #f7e08a; }
+#notification[data-mood=&quot;love&quot;]::before  { background-color: #e8a0a0; }
+#notification[data-mood=&quot;miss&quot;]::before  { background-color: #a9c6e8; }
+#notification[data-mood=&quot;proud&quot;]::before { background-color: #a8d5b0; }
+
+/* Read receipt: bottom-right corner of the screen */
+#receipt {
+    position: fixed;
+    z-index: 10;
+    right: 20px;
+    bottom: 20px;
+    padding: 8px 30px 8px 12px;
+    border: 3px solid #2a2a2e;
+    background-color: white;
+    font-family: &#x27;Mansalva&#x27;, cursive;
+    font-size: 16px;
+    color: #3b3b40;
+}
+
+#receipt[hidden] {
+    display: none;
+}
+
+/* Notification Banner: doodles from the pi */
+#drawing-popup {
+    position: absolute;
+    z-index: 5;
+    inset: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border: 3px solid #2a2a2e;
+    background-color: white;
+    font-family: &#x27;Mansalva&#x27;, cursive;
+    font-size: 20px;
+    color: #3b3b40;
+}
+
+#drawing-popup[hidden] {
+    display: none;
+}
+
+.popup-title {
+    margin: 0;
+}
+
+#received-canvas {
+    width: 540px;
+    height: 360px;
+    border: 1px solid #2a2a2e;
+}
+
+/* drawing archive view */
+#archive-view {
+    position: absolute;
+    z-index: 2;
+    inset: 14px;
+    font-family: &#x27;Mansalva&#x27;, cursive;
+    font-size: 20px;
+    color: #3b3b40;
+}
+
+#archive-canvas {
+    display: block;
+    border: 3px solid #2a2a2e;
+    background-color: white;
+}
+
+#archive-count { 
+    position: absolute; 
+    left: 16px; 
+    bottom: 14px; 
+}
+
+/* arrow buttons */
+#archive-prev,
+#archive-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 60px;
+    height: 60px;
+    padding: 0;
+    border: 3px solid #2a2a2e;
+    background-color: white;
+    font-family: &#x27;Mansalva Full&#x27;, &#x27;Mansalva&#x27;, cursive;
+    font-size: 28px;
+    color: #3b3b40;
+    cursor: pointer;
+}
+
+#archive-prev { left: 0; }
+#archive-next { right: 0; }
+
+#archive-prev:disabled,
+#archive-next:disabled {
+    color: #c8c9cd;
+    cursor: default;
+}
+
+/* drawing tools can&#x27;t be used in the archive */
+.toolbar button:disabled,
+#send-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+h1 {
+    text-align: center;
+    font-family: &#x27;Mansalva&#x27;, cursive;
+    font-size: 50px;
+    color: #3b3b40;
+    text-decoration: underline wavy #e3a3b1;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 12px;
+}</code></pre>
       </div>
+
+      <hr>
+      <p class="thanks">Thanks for reading<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.9 4.5 6.6 4.5c2.2 0 3.6 1.2 5.4 3.2 1.8-2 3.2-3.2 5.4-3.2 3.7 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z" fill="#e8a0a0" stroke="#2a2a2e" stroke-width="1.4" stroke-linejoin="round"/></svg></p>
 
     </div><!-- /.container -->
 

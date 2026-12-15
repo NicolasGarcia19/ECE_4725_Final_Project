@@ -1,3 +1,4 @@
+# Flask server that passes messages between the website and Pi
 from flask import Flask, render_template, jsonify, request
 from gpiozero import LED
 from gpiozero import OutputDevice

@@ -1,3 +1,4 @@
+# Touchscreen interface and hardware control for the piTFT side
 import pygame,pigame
 from pygame.locals import *
 import os

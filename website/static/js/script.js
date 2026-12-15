@@ -1,3 +1,4 @@
+// Drawing, sending and receiving messages on the website
 // Find the canvas on the page and get its 2D drawing tool (the "context")
 const canvas = document.getElementById('doodle-canvas');
 const line = canvas.getContext('2d');
