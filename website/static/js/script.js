@@ -17,14 +17,15 @@ let drawingColors = []
 let drawingWidths = []
 let currentLine = []
 
-canvas.addEventListener("mousedown", (e) => {
+canvas.addEventListener("pointerdown", (e) => {
     isDrawing = true;
+    canvas.setPointerCapture(e.pointerId);
     line.beginPath();
     line.moveTo(e.offsetX, e.offsetY);
     currentLine = [[e.offsetX, e.offsetY]];
 });
 
-canvas.addEventListener("mousemove", (e) => {
+canvas.addEventListener("pointermove", (e) => {
     if (!isDrawing)
         return;
 
@@ -35,7 +36,7 @@ canvas.addEventListener("mousemove", (e) => {
     currentLine.push([e.offsetX, e.offsetY]);
 });
 
-canvas.addEventListener("mouseup", (e) => {
+canvas.addEventListener("pointerup", (e) => {
     isDrawing = false;
 
     // Save finished stroke
